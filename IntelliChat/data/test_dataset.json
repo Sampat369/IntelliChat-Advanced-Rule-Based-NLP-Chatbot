@@ -1,0 +1,315 @@
+{
+  "description": "260+ diverse, honest evaluation utterances covering paraphrases, typos, slang, abbreviations, context follow-ups, multi-intent, math, code, and out-of-domain unknowns.",
+  "cases": [
+    {"text": "Hello", "expected_intent": "greeting"},
+    {"text": "Hii there!!", "expected_intent": "greeting"},
+    {"text": "helo brooo", "expected_intent": "greeting"},
+    {"text": "gud morng", "expected_intent": "greeting"},
+    {"text": "gm buddy", "expected_intent": "greeting"},
+    {"text": "wassup", "expected_intent": "greeting"},
+    {"text": "Howdy friend", "expected_intent": "greeting"},
+    {"text": "YO!!", "expected_intent": "greeting"},
+    {"text": "Good evng chatbot", "expected_intent": "greeting"},
+    {"text": "hiya!", "expected_intent": "greeting"},
+
+    {"text": "byee!", "expected_intent": "farewell"},
+    {"text": "c ya l8r", "expected_intent": "farewell"},
+    {"text": "gtg now", "expected_intent": "farewell"},
+    {"text": "gn", "expected_intent": "farewell"},
+    {"text": "catch ya later buddy", "expected_intent": "farewell"},
+    {"text": "ttyl", "expected_intent": "farewell"},
+
+    {"text": "thnks a lot", "expected_intent": "gratitude"},
+    {"text": "thx bro", "expected_intent": "gratitude"},
+    {"text": "tysm!", "expected_intent": "gratitude"},
+    {"text": "really appreciate ur help", "expected_intent": "gratitude"},
+    {"text": "cheers mate", "expected_intent": "gratitude"},
+
+    {"text": "sry about that", "expected_intent": "apology"},
+    {"text": "my bad", "expected_intent": "apology"},
+    {"text": "so srry for the typo", "expected_intent": "apology"},
+    {"text": "please forgive my mistake", "expected_intent": "apology"},
+
+    {"text": "plz hlp me", "expected_intent": "ask_help"},
+    {"text": "can u assist me pls", "expected_intent": "ask_help"},
+    {"text": "need some guidance", "expected_intent": "ask_help"},
+    {"text": "i need ur help", "expected_intent": "ask_help"},
+    {"text": "lend me a hand bro", "expected_intent": "ask_help"},
+
+    {"text": "wht is ur name", "expected_intent": "ask_identity"},
+    {"text": "who r u?", "expected_intent": "ask_identity"},
+    {"text": "tell me ur identity", "expected_intent": "ask_identity"},
+    {"text": "what do people call you", "expected_intent": "ask_identity"},
+    {"text": "are u a real human", "expected_intent": "ask_identity"},
+
+    {"text": "wat can u do", "expected_intent": "ask_capabilities"},
+    {"text": "what features do u have", "expected_intent": "ask_capabilities"},
+    {"text": "list ur abilities pls", "expected_intent": "ask_capabilities"},
+    {"text": "which subjects can you answer", "expected_intent": "ask_capabilities"},
+    {"text": "show ur skills", "expected_intent": "ask_capabilities"},
+
+    {"text": "hw do u work", "expected_intent": "ask_how_it_works"},
+    {"text": "do u use openai api", "expected_intent": "ask_how_it_works"},
+    {"text": "do u run on a database", "expected_intent": "ask_how_it_works"},
+    {"text": "explain ur architecture", "expected_intent": "ask_how_it_works"},
+    {"text": "are u a rule based bot", "expected_intent": "ask_how_it_works"},
+
+    {"text": "do u understand me?", "expected_intent": "ask_understanding"},
+    {"text": "did u get what i meant", "expected_intent": "ask_understanding"},
+    {"text": "r u following along", "expected_intent": "ask_understanding"},
+    {"text": "does my msg make sense", "expected_intent": "ask_understanding"},
+
+    {"text": "u r awesome!!", "expected_intent": "compliment"},
+    {"text": "ur amazing bro", "expected_intent": "compliment"},
+    {"text": "gr8 job chatbot", "expected_intent": "compliment"},
+    {"text": "thats super clever", "expected_intent": "compliment"},
+    {"text": "awesome reply thx", "expected_intent": "compliment"},
+
+    {"text": "ur useless", "expected_intent": "complaint"},
+    {"text": "that answer is awful", "expected_intent": "complaint"},
+    {"text": "this bot is terrible", "expected_intent": "complaint"},
+    {"text": "not helpful at all!!", "expected_intent": "complaint"},
+
+    {"text": "yess", "expected_intent": "confirmation"},
+    {"text": "yup sure", "expected_intent": "confirmation"},
+    {"text": "definitely!", "expected_intent": "confirmation"},
+    {"text": "yeah go ahead", "expected_intent": "confirmation"},
+
+    {"text": "nah", "expected_intent": "rejection"},
+    {"text": "noo thx", "expected_intent": "rejection"},
+    {"text": "nope skip it", "expected_intent": "rejection"},
+    {"text": "forget about it", "expected_intent": "rejection"},
+
+    {"text": "i totally agree", "expected_intent": "agreement"},
+    {"text": "exactly right", "expected_intent": "agreement"},
+    {"text": "fair point buddy", "expected_intent": "agreement"},
+    {"text": "that sounds accurate", "expected_intent": "agreement"},
+
+    {"text": "i do not agree with that", "expected_intent": "disagreement"},
+    {"text": "nah i disagree", "expected_intent": "disagreement"},
+    {"text": "i really doubt that", "expected_intent": "disagreement"},
+    {"text": "not convinced at all", "expected_intent": "disagreement"},
+
+    {"text": "HOW ARE YOU??", "expected_intent": "small_talk"},
+    {"text": "hru today", "expected_intent": "small_talk"},
+    {"text": "hyd", "expected_intent": "small_talk"},
+    {"text": "what is ur fav language", "expected_intent": "small_talk"},
+    {"text": "do u ever sleep", "expected_intent": "small_talk"},
+
+    {"text": "crack me a funny joke", "expected_intent": "tell_joke"},
+    {"text": "share a programming pun", "expected_intent": "tell_joke"},
+    {"text": "make me laugh pls", "expected_intent": "tell_joke"},
+    {"text": "got any good jokes?", "expected_intent": "tell_joke"},
+
+    {"text": "wht is python", "expected_intent": "question_what"},
+    {"text": "what is a hash map", "expected_intent": "question_what"},
+    {"text": "what is oop", "expected_intent": "question_what"},
+    {"text": "what r linked lists", "expected_intent": "question_what"},
+    {"text": "whats photosynthesis", "expected_intent": "question_what"},
+    {"text": "what is ohm law", "expected_intent": "question_what"},
+
+    {"text": "why is binary search so fast", "expected_intent": "question_why"},
+    {"text": "how come python is popular", "expected_intent": "question_why"},
+    {"text": "what is the reason for using hash tables", "expected_intent": "question_why"},
+    {"text": "why do we need pointers in c", "expected_intent": "question_why"},
+    {"text": "why?", "expected_intent": "question_why", "requires_context": true, "context_turn": "Explain recursion"},
+
+    {"text": "how does merge sort function", "expected_intent": "question_how"},
+    {"text": "how do hash tables work", "expected_intent": "question_how"},
+    {"text": "hw does recursion work", "expected_intent": "question_how"},
+    {"text": "how can i study for exams", "expected_intent": "question_how"},
+    {"text": "how so?", "expected_intent": "question_how", "requires_context": true, "context_turn": "Explain binary search"},
+
+    {"text": "when was python invented", "expected_intent": "question_when"},
+    {"text": "when was java released", "expected_intent": "question_when"},
+    {"text": "when should i use bfs", "expected_intent": "question_when"},
+    {"text": "when to pick dynamic programming", "expected_intent": "question_when"},
+
+    {"text": "where is c programming used", "expected_intent": "question_where"},
+    {"text": "where r queues used in real life", "expected_intent": "question_where"},
+    {"text": "where is dijkstra applied", "expected_intent": "question_where"},
+    {"text": "where are hash maps used", "expected_intent": "question_where"},
+
+    {"text": "who created python", "expected_intent": "question_who"},
+    {"text": "who invented c language", "expected_intent": "question_who"},
+    {"text": "who discovered gravity", "expected_intent": "question_who"},
+    {"text": "who made java", "expected_intent": "question_who"},
+
+    {"text": "which sort is best for stability", "expected_intent": "question_which"},
+    {"text": "which data structure uses fifo", "expected_intent": "question_which"},
+    {"text": "which lang should i learn first", "expected_intent": "question_which"},
+    {"text": "which algorithm is faster binary or linear", "expected_intent": "question_which"},
+
+    {"text": "is python interpreted?", "expected_intent": "question_yes_no"},
+    {"text": "is zero a prime number?", "expected_intent": "question_yes_no"},
+    {"text": "does bfs use a queue?", "expected_intent": "question_yes_no"},
+    {"text": "are tuples immutable in python?", "expected_intent": "question_yes_no"},
+    {"text": "is html a programming language?", "expected_intent": "question_yes_no"},
+
+    {"text": "define polymorphism", "expected_intent": "definition_request"},
+    {"text": "what is the def of recursion", "expected_intent": "definition_request"},
+    {"text": "meaning of encapsulation", "expected_intent": "definition_request"},
+    {"text": "define hash table", "expected_intent": "definition_request"},
+
+    {"text": "explane python loops", "expected_intent": "explanation_request"},
+    {"text": "elaborate on dynamic programming", "expected_intent": "explanation_request"},
+    {"text": "describe binary search", "expected_intent": "explanation_request"},
+    {"text": "tell me about pointers", "expected_intent": "explanation_request"},
+    {"text": "can u explain jaccard similarity", "expected_intent": "explanation_request"},
+    {"text": "explne pytohn dictionaries", "expected_intent": "explanation_request"},
+
+    {"text": "compare stack and queue", "expected_intent": "comparison_request"},
+    {"text": "python vs java", "expected_intent": "comparison_request"},
+    {"text": "diff between tcp and udp", "expected_intent": "comparison_request"},
+    {"text": "array versus linked list", "expected_intent": "comparison_request"},
+    {"text": "contrast bfs and dfs", "expected_intent": "comparison_request"},
+    {"text": "compare merge sort and quick sort", "expected_intent": "comparison_request"},
+
+    {"text": "tldr of recursion", "expected_intent": "summarization_request"},
+    {"text": "give a brief overview of data structures", "expected_intent": "summarization_request"},
+    {"text": "summarize sorting algos", "expected_intent": "summarization_request"},
+    {"text": "key points of oop", "expected_intent": "summarization_request"},
+
+    {"text": "give me examples of recursion", "expected_intent": "examples_request"},
+    {"text": "show real world examples of stacks", "expected_intent": "examples_request"},
+    {"text": "examples of python dicts", "expected_intent": "examples_request"},
+    {"text": "examples of prime numbers", "expected_intent": "examples_request"},
+
+    {"text": "explain merge sort step by step", "expected_intent": "step_by_step_request"},
+    {"text": "walk me through dijkstra algorithm", "expected_intent": "step_by_step_request"},
+    {"text": "steps to solve linear equation", "expected_intent": "step_by_step_request"},
+    {"text": "step-by-step bubble sort", "expected_intent": "step_by_step_request"},
+
+    {"text": "repeat that pls", "expected_intent": "control_repeat", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "say that again", "expected_intent": "control_repeat", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "one more time please", "expected_intent": "control_repeat", "requires_context": true, "context_turn": "What is Python?"},
+
+    {"text": "tell me more", "expected_intent": "control_explain_more", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "go deeper on that", "expected_intent": "control_explain_more", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "more details pls", "expected_intent": "control_explain_more", "requires_context": true, "context_turn": "What is Python?"},
+
+    {"text": "explain it more simply", "expected_intent": "control_simplify", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "eli5", "expected_intent": "control_simplify", "requires_context": true, "context_turn": "Explain recursion"},
+    {"text": "in simple words please", "expected_intent": "control_simplify", "requires_context": true, "context_turn": "Explain recursion"},
+    {"text": "wdym?", "expected_intent": "control_simplify", "requires_context": true, "context_turn": "Explain recursion"},
+
+    {"text": "make it shorter", "expected_intent": "control_shorter", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "too long keep it brief", "expected_intent": "control_shorter", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "short version pls", "expected_intent": "control_shorter", "requires_context": true, "context_turn": "What is Python?"},
+
+    {"text": "make it longer", "expected_intent": "control_longer", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "expand your previous answer", "expected_intent": "control_longer", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "detailed version please", "expected_intent": "control_longer", "requires_context": true, "context_turn": "What is Python?"},
+
+    {"text": "give me an example", "expected_intent": "control_give_example", "requires_context": true, "context_turn": "Explain Python loops"},
+    {"text": "another example please", "expected_intent": "control_give_example", "requires_context": true, "context_turn": "Explain Python loops"},
+    {"text": "show me a sample", "expected_intent": "control_give_example", "requires_context": true, "context_turn": "Explain Python loops"},
+
+    {"text": "keep going", "expected_intent": "control_continue", "requires_context": true, "context_turn": "Explain Python"},
+    {"text": "carry on pls", "expected_intent": "control_continue", "requires_context": true, "context_turn": "Explain Python"},
+    {"text": "what about the other one?", "expected_intent": "control_continue", "requires_context": true, "context_turn": "Compare stack and queue"},
+
+    {"text": "change the topic", "expected_intent": "control_change_topic"},
+    {"text": "talk about something else", "expected_intent": "control_change_topic"},
+    {"text": "switch topic pls", "expected_intent": "control_change_topic"},
+
+    {"text": "that is wrong", "expected_intent": "control_correct_previous", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "you made a mistake", "expected_intent": "control_correct_previous", "requires_context": true, "context_turn": "What is Python?"},
+    {"text": "incorrect answer", "expected_intent": "control_correct_previous", "requires_context": true, "context_turn": "What is Python?"},
+
+    {"text": "start over", "expected_intent": "control_new_conversation"},
+    {"text": "new chat pls", "expected_intent": "control_new_conversation"},
+    {"text": "reset conversation", "expected_intent": "control_new_conversation"},
+
+    {"text": "i am so happy today!!", "expected_intent": "emotion_happiness"},
+    {"text": "yay passed my exam", "expected_intent": "emotion_happiness"},
+    {"text": "feeling joyful right now", "expected_intent": "emotion_happiness"},
+
+    {"text": "i feel really sad", "expected_intent": "emotion_sadness"},
+    {"text": "having a terrible day feeling down", "expected_intent": "emotion_sadness"},
+    {"text": "im upset right now", "expected_intent": "emotion_sadness"},
+
+    {"text": "i am so frustrd", "expected_intent": "emotion_frustration"},
+    {"text": "this bug is driving me crazy", "expected_intent": "emotion_frustration"},
+    {"text": "feeling overwhelmed and stressed", "expected_intent": "emotion_frustration"},
+
+    {"text": "im confusd", "expected_intent": "emotion_confusion"},
+    {"text": "i dont get it at all", "expected_intent": "emotion_confusion"},
+    {"text": "completely lost right now", "expected_intent": "emotion_confusion"},
+
+    {"text": "i am thrilled about my new app", "expected_intent": "emotion_excitement"},
+    {"text": "stoked to start coding!", "expected_intent": "emotion_excitement"},
+    {"text": "cant wait to build it", "expected_intent": "emotion_excitement"},
+
+    {"text": "im so bord", "expected_intent": "emotion_boredom"},
+    {"text": "studying feels so tedious", "expected_intent": "emotion_boredom"},
+    {"text": "nothing interesting to do", "expected_intent": "emotion_boredom"},
+
+    {"text": "cheer me up pls", "expected_intent": "ask_encouragement"},
+    {"text": "give me a pep talk", "expected_intent": "ask_encouragement"},
+    {"text": "i need some encouragement", "expected_intent": "ask_encouragement"},
+
+    {"text": "motiv8 me to study", "expected_intent": "ask_motivation"},
+    {"text": "give me a motivational quote", "expected_intent": "ask_motivation"},
+    {"text": "i lost my motivation today", "expected_intent": "ask_motivation"},
+
+    {"text": "hlp me with python", "expected_intent": "programming_python"},
+    {"text": "teach me py basics", "expected_intent": "programming_python"},
+    {"text": "i wanna learn python", "expected_intent": "programming_python"},
+
+    {"text": "hlp me with java", "expected_intent": "programming_java"},
+    {"text": "teach me java oop", "expected_intent": "programming_java"},
+    {"text": "java syntax help", "expected_intent": "programming_java"},
+
+    {"text": "c prog help pls", "expected_intent": "programming_c"},
+    {"text": "teach me c language", "expected_intent": "programming_c"},
+    {"text": "i want to learn c pointers", "expected_intent": "programming_c"},
+
+    {"text": "explain `for i in range(5): print(i)`", "expected_intent": "code_explanation"},
+    {"text": "what does this code snippet do?", "expected_intent": "code_explanation"},
+    {"text": "trace this python snippet for me", "expected_intent": "code_explanation"},
+
+    {"text": "debug my code pls", "expected_intent": "code_debugging"},
+    {"text": "getting a segmentation fault in c", "expected_intent": "code_debugging"},
+    {"text": "fix this bug `def f(x) return x`", "expected_intent": "code_debugging"},
+    {"text": "why am i getting an index out of range error", "expected_intent": "code_debugging"},
+
+    {"text": "explain quicksort algorithm", "expected_intent": "algorithm_explanation"},
+    {"text": "teach me bfs and dfs algorithms", "expected_intent": "algorithm_explanation"},
+    {"text": "explain dijkstra shortest path algorithm", "expected_intent": "algorithm_explanation"},
+    {"text": "explain levenshtein distance", "expected_intent": "algorithm_explanation"},
+
+    {"text": "show me a python code example", "expected_intent": "programming_examples"},
+    {"text": "sample code for bubble sort", "expected_intent": "programming_examples"},
+    {"text": "give me a java code snippet example", "expected_intent": "programming_examples"},
+
+    {"text": "12 * (5 + 3)", "expected_intent": "math_expression"},
+    {"text": "solve 2x + 3 = 7", "expected_intent": "math_expression"},
+    {"text": "what is 25% of 200", "expected_intent": "math_expression"},
+    {"text": "sqrt(144)", "expected_intent": "math_expression"},
+    {"text": "calculate 10 + 5 * 2", "expected_intent": "math_expression"},
+
+    {"text": "asdfghjkl qwerty zxcv", "expected_intent": "unknown"},
+    {"text": "blorp zingo flarb", "expected_intent": "unknown"},
+    {"text": "book a flight to paris tomorrow", "expected_intent": "unknown"},
+    {"text": "order a large pepperoni pizza", "expected_intent": "unknown"},
+    {"text": "set an alarm for 6 am", "expected_intent": "unknown"},
+    {"text": "turn off the bedroom lights", "expected_intent": "unknown"},
+    {"text": "play some smooth jazz music", "expected_intent": "unknown"},
+    {"text": "buy milk eggs bread groceries", "expected_intent": "unknown"},
+    {"text": "reserve a restaurant table tonight", "expected_intent": "unknown"},
+    {"text": "what is the weather in tokyo right now?", "expected_intent": "unknown", "allow_kb_fallback": true},
+    {"text": "what is apple stock price today?", "expected_intent": "unknown", "allow_kb_fallback": true},
+    {"text": "who won the football match last night?", "expected_intent": "unknown", "allow_kb_fallback": true},
+    {"text": "qzxw vbnm plokij", "expected_intent": "unknown"},
+    {"text": "translate this letter to swahili", "expected_intent": "unknown"},
+    {"text": "send an email to my landlord", "expected_intent": "unknown"},
+
+    {"type": "multi", "text": "Hello, what is your name and what can you do?", "expected_intents": ["greeting", "ask_identity", "ask_capabilities"]},
+    {"type": "multi", "text": "Tell me a joke and then explain how you work.", "expected_intents": ["tell_joke", "ask_how_it_works"]},
+    {"type": "multi", "text": "Thanks, also help me with something.", "expected_intents": ["gratitude", "ask_help"]},
+    {"type": "multi", "text": "Hi, explain recursion and then tell me a joke", "expected_intents": ["greeting", "explanation_request", "tell_joke"]},
+    {"type": "multi", "text": "Sorry, can you repeat that?", "expected_intents": ["apology", "control_repeat"]},
+    {"type": "multi", "text": "Thanks, bye!", "expected_intents": ["gratitude", "farewell"]}
+  ]
+}

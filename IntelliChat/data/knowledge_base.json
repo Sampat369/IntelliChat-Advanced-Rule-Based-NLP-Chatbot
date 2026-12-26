@@ -1,0 +1,1527 @@
+{
+  "entries": [
+    {
+      "id": "intellichat_overview",
+      "title": "IntelliChat",
+      "category": "general_faq",
+      "aliases": ["intellichat", "this chatbot", "nlp chatbot", "rule based chatbot"],
+      "keywords": ["intellichat", "chatbot", "offline", "rule", "based", "algorithmic", "database", "api", "internet", "aap"],
+      "summary": "IntelliChat is an offline, rule-based conversational chatbot built in pure Python for Advanced Algorithm Programming (AAP) with zero generative AI, APIs, or databases.",
+      "simple": "IntelliChat is a smart study chatbot built with classic math and text algorithms instead of AI cloud services — it reads your sentence, fixes typos, matches similar words, remembers the current topic, and looks up verified local notes.",
+      "standard": "IntelliChat uses a multi-layer algorithmic NLP pipeline: meaning-preserving text normalization, BK-Tree spell checking, Trie-based synonym canonicalization, guarded multi-intent clause splitting, 5-factor hybrid similarity scoring (IDF-weighted tokens, character n-grams/Damerau-Levenshtein, LCS/phrase overlap, synonym overlap, and context), entity extraction, and inverted-index knowledge retrieval over static JSON files.",
+      "detailed": "Unlike generative AI chatbots that predict tokens using neural networks on remote GPUs, IntelliChat is 100% deterministic, inspectable, and local. Every decision produces a transparent score breakdown inside Developer/Debug Mode, making it ideal for demonstrating classic algorithms and data structures: dynamic programming edit distance, Burkhard-Keller trees, prefix Tries, hash-map inverted indexes, IDF weighting, bounded deque session history, and safe AST arithmetic evaluation. It never fabricates facts outside its curated JSON knowledge base.",
+      "examples": [
+        "Try typing typos like: `wht is ur nam` or `explane pytohn lops`.",
+        "Try multi-intent: `Hello, what is your name and what can you do?`",
+        "Try context follow-ups: Ask `What is recursion?` then `Explain it simply` then `Give an example`."
+      ],
+      "steps": [
+        "Normalize input while masking code, math expressions, URLs, and tech tokens.",
+        "Correct spelling typos with a BK-Tree using Damerau-Levenshtein distance.",
+        "Canonicalize multi-word phrases and synonyms using a word-level Trie.",
+        "Detect multi-intent clauses without breaking phrases like 'compare X and Y'.",
+        "Score candidate intents across token, character, phrase, synonym, and context signals.",
+        "Extract entities, resolve context follow-ups, retrieve from the KB, and compose the answer."
+      ],
+      "why": "It exists to achieve strong natural-language recognition using transparent, offline algorithms without relying on APIs, databases, or pretrained AI models.",
+      "how": "It combines text preprocessing, BK-Tree fuzzy lookup, Trie synonym mapping, weighted similarity scoring, session context tracking, and inverted-index KB retrieval.",
+      "yes_no": "No — IntelliChat does not use generative AI, OpenAI, Gemini, Claude, Ollama, pretrained models, API keys, internet access, or any database at runtime.",
+      "follow_ups": ["How do you work?", "What can you do?", "Explain Levenshtein distance"]
+    },
+    {
+      "id": "prog_variables",
+      "title": "Variables",
+      "category": "programming_fundamentals",
+      "aliases": ["variable", "variables", "var"],
+      "keywords": ["variable", "variables", "store", "value", "assignment", "name", "memory"],
+      "summary": "A variable is a named storage reference used in a program to hold and reuse data values.",
+      "simple": "Think of a variable like a labeled box: the label is the variable name, and whatever you put inside (a number, word, or list) is its value.",
+      "standard": "Variables associate human-readable identifiers with values stored in memory. Depending on the language, variables may be dynamically typed (Python) or statically typed (Java, C), meaning types are checked at runtime or compile time respectively.",
+      "detailed": "A variable has a name (identifier), a value, a data type, a scope (local, enclosing, global), and a lifetime. In Python, names are references pointing to objects on the heap; reassigning a name rebinds it to a new object. In C, a variable directly names a typed memory slot whose address can be inspected using `&x`.",
+      "examples": [
+        "```python\nage = 20          # integer\nname = \"Aarav\"    # string\nscore = 95.5      # float\n```",
+        "```c\nint age = 20;\nfloat score = 95.5f;\nchar grade = 'A';\n```"
+      ],
+      "why": "Variables avoid hardcoding values, let programs manipulate dynamic input, and make code readable and reusable.",
+      "how": "You declare or assign a value using `=`, and reference the identifier later to read or update the stored data.",
+      "follow_ups": ["Explain data types", "Compare Python and C", "Give an example"]
+    },
+    {
+      "id": "prog_data_types",
+      "title": "Data Types",
+      "category": "programming_fundamentals",
+      "aliases": ["data type", "data types", "primitive types", "types"],
+      "keywords": ["data", "type", "types", "int", "float", "string", "boolean", "char", "primitive"],
+      "summary": "Data types classify the kind of value a variable holds (such as integer, float, string, or boolean) and the operations valid on it.",
+      "simple": "A data type tells the computer what kind of thing it is storing — a whole number, a decimal, some text, or a True/False flag.",
+      "standard": "Common primitive types include integers (`int`), floating-point numbers (`float`/`double`), booleans (`bool`), and characters (`char`). Composite/collection types include strings, arrays/lists, dictionaries/maps, tuples, and sets.",
+      "detailed": "Static languages (C, Java) require explicit type declarations and catch type mismatches during compilation, improving performance and safety. Dynamic languages (Python) attach types to objects at runtime, speeding up prototyping while still being strongly typed (e.g., `\"5\" + 2` raises a `TypeError` in Python).",
+      "examples": [
+        "```python\ncount = 10            # int\npi = 3.14159          # float\nactive = True         # bool\ntitle = \"IntelliChat\" # str\nitems = [1, 2, 3]     # list\n```"
+      ],
+      "follow_ups": ["Explain variables", "Explain Python lists", "Compare list and tuple"]
+    },
+    {
+      "id": "prog_loops",
+      "title": "Loops",
+      "category": "programming_fundamentals",
+      "aliases": ["loop", "loops", "for loop", "while loop", "iteration"],
+      "keywords": ["loop", "loops", "for", "while", "repeat", "iterate", "iteration", "break", "continue"],
+      "summary": "Loops repeat a block of code multiple times until a condition becomes false or a sequence finishes.",
+      "simple": "A loop tells the computer: 'Keep doing these steps again and again until you finish the list or meet a stopping rule.'",
+      "standard": "The two primary loops are **`for` loops** (ideal when iterating over a sequence or known count) and **`while` loops** (ideal when repeating while a condition stays true). Control statements `break` exits early and `continue` skips to the next iteration.",
+      "detailed": "Every loop needs an initialization, a termination condition (or finite iterable), and a state update; omitting the update causes an **infinite loop**. Nested loops multiply iteration counts (e.g., two nested loops of size `n` typically run in O(n²) time). Python also supports `for ... else` (where `else` runs only if the loop did not terminate via `break`).",
+      "examples": [
+        "```python\n# For loop\nfor i in range(1, 6):\n    print(i)\n\n# While loop\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n```",
+        "```java\nfor (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}\n```"
+      ],
+      "steps": [
+        "Initialize the loop variable or iterable.",
+        "Check the loop condition (or fetch the next item).",
+        "Execute the loop body.",
+        "Update the loop variable and repeat until the condition fails."
+      ],
+      "why": "Loops eliminate repetitive copy-pasted code and let algorithms process collections of any size.",
+      "how": "A `for` loop steps through each item/count automatically, while a `while` loop re-checks its boolean condition before each repetition.",
+      "follow_ups": ["Explain Python loops", "Compare recursion and iteration", "Give an example"]
+    },
+    {
+      "id": "prog_conditionals",
+      "title": "Conditionals (if / else)",
+      "category": "programming_fundamentals",
+      "aliases": ["conditionals", "if else", "if statement", "branching"],
+      "keywords": ["if", "else", "elif", "switch", "conditional", "conditionals", "branch", "decision"],
+      "summary": "Conditionals let a program make decisions by executing different code blocks depending on whether a boolean expression is true or false.",
+      "simple": "Conditionals are like a fork in the road: *if* it is raining, take an umbrella; *else*, leave it at home.",
+      "standard": "Programs use `if`, `elif` (`else if`), and `else` (plus `switch`/`match` in Java, C, and Python 3.10+) to branch execution based on comparisons (`==`, `!=`, `<`, `>`) and logical operators (`and`, `or`, `not`).",
+      "detailed": "Boolean expressions are evaluated using short-circuit evaluation: in `A and B`, `B` is skipped if `A` is false; in `A or B`, `B` is skipped if `A` is true. Guard clauses (returning early on invalid input) reduce deep nesting and keep conditional logic clean.",
+      "examples": [
+        "```python\nscore = 82\nif score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)  # B\n```"
+      ],
+      "follow_ups": ["Explain Boolean logic", "Explain loops", "Give an example"]
+    },
+    {
+      "id": "prog_functions",
+      "title": "Functions",
+      "category": "programming_fundamentals",
+      "aliases": ["function", "functions", "method", "procedure", "def"],
+      "keywords": ["function", "functions", "parameter", "argument", "return", "reusable", "modular"],
+      "summary": "A function is a named, reusable block of code that performs a specific task, optionally taking inputs (parameters) and returning an output.",
+      "simple": "Think of a function like a blender: you pass in ingredients (parameters), press run, and get a smoothie back (return value) without rebuilding the blender every time.",
+      "standard": "Functions improve modularity, readability, and testing by isolating single responsibilities. Parameters define expected inputs; arguments are the actual values passed during a call; `return` hands back the result.",
+      "detailed": "Each function call pushes a **stack frame** onto the call stack storing its local variables and return address. Python supports default arguments, keyword arguments, `*args`/`**kwargs`, type hints, and first-class functions (passing functions as arguments to other functions). Pure functions avoid side effects and always return the same output for the same inputs.",
+      "examples": [
+        "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(3, 5))  # 8\n```"
+      ],
+      "why": "Functions eliminate duplicated logic, make debugging simpler, and let large programs be split into understandable pieces.",
+      "follow_ups": ["Explain recursion", "Explain stack", "Explain Python decorators"]
+    },
+    {
+      "id": "prog_oop",
+      "title": "Object-Oriented Programming (OOP)",
+      "category": "programming_fundamentals",
+      "aliases": ["oop", "object oriented programming", "object-oriented programming", "classes and objects", "encapsulation", "inheritance", "polymorphism", "abstraction"],
+      "keywords": ["oop", "object", "oriented", "class", "classes", "encapsulation", "inheritance", "polymorphism", "abstraction"],
+      "summary": "OOP organizes software around objects that bundle data (attributes) and behavior (methods) using four pillars: encapsulation, abstraction, inheritance, and polymorphism.",
+      "simple": "Imagine a blueprint for a car (a **class**). Each real car built from it (an **object**) has its own color and speed (data) and can start or brake (methods).",
+      "standard": "The four core pillars of OOP are:\n1. **Encapsulation**: Bundling data with methods and restricting direct access to internal state.\n2. **Abstraction**: Hiding complex implementation details behind a clean interface.\n3. **Inheritance**: Reusing and extending behavior from a parent/base class.\n4. **Polymorphism**: Allowing different classes to respond to the same method interface in their own way.",
+      "detailed": "Well-designed OOP favors composition over overly deep inheritance hierarchies, keeps classes focused on a single responsibility, and relies on clear public interfaces. Python, Java, and C++ all support OOP (with C being procedural, though structs + function pointers can mimic patterns). Overusing classes for tiny stateless utilities can hurt clarity — IntelliChat itself combines clean classes (`TextNormalizer`, `BKTree`, `SynonymManager`) with pure helper functions (`levenshtein_distance`, `jaccard_similarity`).",
+      "examples": [
+        "```python\nclass Animal:\n    def speak(self) -> str:\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self) -> str:\n        return \"Woof!\"\n\nprint(Dog().speak())  # Woof!\n```"
+      ],
+      "why": "OOP models complex real-world entities cleanly, encourages modular code reuse, and helps maintain large codebases.",
+      "how": "Define classes as blueprints with attributes and methods, then instantiate objects that interact through clean interfaces.",
+      "follow_ups": ["Explain Java OOP", "Explain Python", "Give an example"]
+    },
+    {
+      "id": "prog_recursion",
+      "title": "Recursion",
+      "category": "programming_fundamentals",
+      "aliases": ["recursion", "recursive"],
+      "keywords": ["recursion", "recursive", "base", "case", "call", "stack", "factorial"],
+      "summary": "Recursion is a problem-solving technique where a function solves a problem by calling itself on smaller subproblems until reaching a base case.",
+      "simple": "Like opening nested Russian dolls: keep opening the smaller doll inside (*recursive step*) until you hit the tiniest solid doll that cannot open (*base case*).",
+      "standard": "Every valid recursive function requires two parts:\n1. **Base case**: A stopping condition solved directly without another recursive call.\n2. **Recursive step**: Calling the same function on a strictly smaller input that moves toward the base case.",
+      "detailed": "Each recursive call consumes a frame on the **call stack**, giving O(depth) space complexity. Missing or unreachable base cases trigger a `RecursionError` / stack overflow. Naive recursion (like unmemoized Fibonacci `fib(n)`) recomputes subproblems exponentially in O(2ⁿ), which **dynamic programming (memoization)** cuts down to O(n). Tree traversals, DFS, merge sort, and quick sort are classic natural fits for recursion.",
+      "examples": [
+        "```python\ndef factorial(n: int) -> int:\n    if n <= 1:            # base case\n        return 1\n    return n * factorial(n - 1)  # recursive step\n\nprint(factorial(5))  # 120\n```"
+      ],
+      "steps": [
+        "Identify the smallest input that has an immediate answer (base case).",
+        "Express the problem in terms of a strictly smaller version of itself.",
+        "Ensure every call progresses closer to the base case.",
+        "Trace the call stack unwinding to verify the combined result."
+      ],
+      "why": "Recursion expresses hierarchical problems (trees, graphs, divide-and-conquer, parsing) far more naturally than manual stacks.",
+      "how": "A function calls itself with a reduced input; calls stack up until the base case returns, then results unwind back up.",
+      "when": "Use recursion for trees, graphs, backtracking, and divide-and-conquer — avoid deep unmemoized recursion in languages without tail-call optimization.",
+      "where": "Used in file-system traversal, DFS, merge sort, quick sort, expression parsers, and JSON tree processing.",
+      "yes_no": "No — recursion is not always faster than iteration. It adds function-call and stack-frame overhead, and naive overlapping recursion can be exponentially slower unless memoized.",
+      "follow_ups": ["Compare recursion and iteration", "Explain dynamic programming", "Give an example"]
+    },
+    {
+      "id": "prog_debugging",
+      "title": "Debugging",
+      "category": "programming_fundamentals",
+      "aliases": ["debugging", "debug", "bug fixing", "syntax error", "runtime error", "logic error", "null pointer", "segmentation fault", "index out of range"],
+      "keywords": ["debug", "debugging", "bug", "error", "exception", "traceback", "fix", "crash", "syntax", "segfault", "nullpointer", "index"],
+      "summary": "Debugging is the systematic process of reproducing, locating, understanding, and fixing defects (bugs) in source code.",
+      "simple": "Debugging is detective work for code: find out *where* the program behaved differently from what you expected, inspect the clues (error message and variable values), and fix the root cause.",
+      "standard": "Common error categories:\n- **Syntax errors**: Invalid grammar caught before running.\n- **Runtime errors / Exceptions**: Crashes while running (e.g., `ZeroDivisionError`, `IndexError`, `NullPointerException`, C `Segmentation fault`).\n- **Logic errors**: Program runs without crashing but outputs the wrong result.\n\nRead the **bottom line** of a traceback first, reproduce with a tiny test case, inspect intermediate state with a debugger or print statements, and fix the cause rather than silencing the symptom.",
+      "detailed": "Systematic debugging workflow:\n1. **Read the exact error message and line number** (for Python, trace bottom-up; for C/Java, check the first compiler error).\n2. **Isolate a minimal reproducible example**.\n3. **Binary-search the bug**: Print/log or set breakpoints halfway through execution.\n4. **Check classic suspects**: off-by-one loop bounds, uninitialized/null references, wrong variable types, mutated shared lists, or missing base cases.\n5. **Write a regression test** after fixing so the bug cannot return.",
+      "examples": [
+        "Off-by-one fix in Python: `range(len(arr))` instead of `range(len(arr) + 1)` prevents `IndexError`.",
+        "Note: Because I run offline without seeing your full runtime environment, describe your exact error message and snippet for targeted guidance."
+      ],
+      "steps": [
+        "Read the exact error message, exception type, and line number.",
+        "Reproduce the bug consistently using the smallest possible input.",
+        "Inspect variable values with a debugger breakpoint or targeted prints.",
+        "Verify loop bounds, types, null/None checks, and edge cases.",
+        "Fix the root cause and re-run tests (including edge cases)."
+      ],
+      "follow_ups": ["Explain Python exceptions", "Explain C pointers", "Explain loops"]
+    },
+    {
+      "id": "prog_compiler_vs_interpreter",
+      "title": "Compiler vs Interpreter",
+      "category": "programming_fundamentals",
+      "aliases": ["compiler vs interpreter", "compiler and interpreter", "compiler", "interpreter", "compiled vs interpreted"],
+      "keywords": ["compiler", "interpreter", "compiled", "interpreted", "bytecode", "translate", "execute"],
+      "comparison_pair": ["Compiler", "Interpreter"],
+      "summary": "A compiler translates an entire program into machine code before execution, while an interpreter executes code instruction-by-instruction at runtime.",
+      "simple": "A **compiler** is like translating a whole book before anyone reads it; an **interpreter** is like a live translator translating sentence by sentence as someone speaks.",
+      "standard": "| Feature | Compiler | Interpreter |\n|---|---|---|\n| Translation | Entire source before running | Statement by statement / bytecode |\n| Execution speed | Generally faster (e.g., C) | Typically slower runtime overhead |\n| Error reporting | Reports syntax errors before running | Stops when an error is hit at runtime |\n| Examples | C (`gcc`), C++, Rust | Python (CPython bytecode VM), Ruby |\n\nNote: **Java** and **Python** are hybrids — they compile to intermediate bytecode first, then run on a VM (JVM / Python VM).",
+      "detailed": "Compiling produces a standalone native binary tuned with optimizations (inlining, loop unrolling), ideal for systems programming. Interpreting skips the separate build step, enabling interactive REPLs and rapid iteration. Modern runtimes blur the line via Just-In-Time (JIT) compilers like Java's HotSpot JVM and PyPy.",
+      "examples": [
+        "C uses `gcc hello.c -o hello` to compile directly to native machine code before running `./hello`.",
+        "Python compiles `.py` files into `.pyc` bytecode and interprets that bytecode on the CPython virtual machine."
+      ],
+      "yes_no": "Python is primarily considered an interpreted language, though internally CPython first compiles source code to bytecode before executing it on the Python VM.",
+      "follow_ups": ["Compare Python and C", "Explain JVM", "Explain C compilation"]
+    },
+    {
+      "id": "prog_api",
+      "title": "API (Application Programming Interface)",
+      "category": "programming_fundamentals",
+      "aliases": ["api", "rest api"],
+      "keywords": ["api", "interface", "endpoint", "request", "response", "rest", "json"],
+      "summary": "An API is a defined contract that lets two software components communicate cleanly without exposing their internal implementation.",
+      "simple": "Like a restaurant waiter: you place an order from the menu (request), the kitchen prepares it (server logic), and the waiter brings back your dish (response).",
+      "standard": "APIs exist at multiple levels: standard-library APIs (like Python's `math` module), OS APIs, and web APIs (commonly HTTP/REST exchanging JSON). Note: **IntelliChat intentionally uses zero external APIs**.",
+      "detailed": "A good API specifies clear inputs, outputs, error conditions, and contracts (e.g., HTTP methods `GET`, `POST`, `PUT`, `DELETE` and status codes like `200`, `400`, `404`, `500`). Separating contracts from implementation lets internal algorithms change safely.",
+      "examples": [
+        "Python's `len(items)` is an in-process API: you don't need to know how a list stores its length internally."
+      ],
+      "follow_ups": ["Explain HTTP vs HTTPS", "Explain IntelliChat"]
+    },
+    {
+      "id": "prog_git",
+      "title": "Git (Version Control)",
+      "category": "programming_fundamentals",
+      "aliases": ["git", "version control", "github"],
+      "keywords": ["git", "github", "commit", "branch", "merge", "version", "control", "repository"],
+      "summary": "Git is a distributed version-control system that tracks changes in source code, supports branching, and enables safe collaboration.",
+      "simple": "Git is like a save-point history machine for code: you can snapshot working versions, experiment on a separate branch, and roll back if something breaks.",
+      "standard": "Core Git workflow: edit files -> `git add` (stage) -> `git commit` (snapshot) -> `git branch` / `git merge` (isolated features) -> `git push` / `git pull` (sync with remotes like GitHub). Git was created by **Linus Torvalds** in 2005.",
+      "detailed": "Internally, Git stores snapshots as a **Directed Acyclic Graph (DAG)** of commit objects identified by cryptographic SHA hashes. Because commits, trees, and blobs are content-addressed, branching is lightweight (just moving a pointer) and integrity is verifiable.",
+      "examples": [
+        "```bash\ngit status\ngit add .\ngit commit -m \"Add BK-Tree spell checker\"\n```"
+      ],
+      "who": "Git was created by **Linus Torvalds** in 2005 (the creator of Linux).",
+      "when": "Git was created in 2005 to manage Linux kernel development.",
+      "follow_ups": ["Explain graph", "Explain debugging"]
+    },
+    {
+      "id": "python_overview",
+      "title": "Python",
+      "category": "python",
+      "aliases": ["python", "python programming", "python language"],
+      "keywords": ["python", "guido", "readable", "interpreted", "dynamic", "versatile", "py"],
+      "summary": "Python is a high-level, readable, dynamically typed programming language created by Guido van Rossum in 1991.",
+      "simple": "Python is a beginner-friendly programming language designed to read almost like plain English, making it great for learning coding, scripts, web apps, and algorithms.",
+      "standard": "Python emphasizes code readability (using indentation for blocks), supports procedural, object-oriented, and functional styles, and ships with a rich standard library ('batteries included'). IntelliChat's entire NLP engine is written in pure Python stdlib.",
+      "detailed": "Created by **Guido van Rossum** and first released in **1991**, Python compiles source code to bytecode executed by the CPython VM. It excels at rapid development, data analysis, web backends, automation, and algorithmic prototyping, while trading away some raw CPU speed compared to compiled C/C++ (which Python often wraps under the hood). Follow **PEP 8** for idiomatic style.",
+      "examples": [
+        "```python\ndef greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n\nprint(greet(\"World\"))\n```"
+      ],
+      "why": "Python is popular because of its clean syntax, minimal boilerplate, strong standard library, fast prototyping speed, and huge ecosystem across web, automation, science, and education.",
+      "who": "Python was created by **Guido van Rossum**.",
+      "when": "Python was first released in **1991**.",
+      "where": "Python is used in web development, automation, scripting, data science, education, testing, and algorithmic prototypes (including IntelliChat!).",
+      "yes_no": "Yes — Python is dynamically typed, primarily interpreted (via bytecode on the Python VM), and widely used for web development.",
+      "follow_ups": ["Explain Python loops", "Compare Python and Java", "Compare Python and C"]
+    },
+    {
+      "id": "python_loops",
+      "title": "Python Loops",
+      "category": "python",
+      "aliases": ["python loops", "python for loop", "python while loop", "loops in python"],
+      "keywords": ["python", "loop", "loops", "for", "while", "range", "enumerate", "break", "continue"],
+      "summary": "Python provides `for` loops (to iterate over sequences or `range()`) and `while` loops (to repeat while a condition is true).",
+      "simple": "In Python, a `for` loop walks through every item in a list (or numbers in `range`), and a `while` loop keeps going until a condition becomes False.",
+      "standard": "Python's `for` loop iterates directly over iterables (lists, strings, dicts, sets, `range()`), and you can pair it with `enumerate()` for index + value or `zip()` to walk two sequences together. `break` stops early; `continue` skips to the next iteration.",
+      "detailed": "For creating new lists from loops concisely, Python offers **list comprehensions**. Remember indentation defines loop scope, and avoid modifying a list while iterating over it directly (iterate over a copy or build a new list instead). Python loops also support an optional `else:` block that runs only if the loop did not exit via `break`.",
+      "examples": [
+        "```python\n# Iterate with index and value\nlangs = [\"Python\", \"Java\", \"C\"]\nfor idx, lang in enumerate(langs, start=1):\n    print(f\"{idx}. {lang}\")\n\n# While loop\nn = 3\nwhile n > 0:\n    print(\"Countdown:\", n)\n    n -= 1\n```",
+        "```python\n# Range loop summing 1..5\ntotal = 0\nfor num in range(1, 6):\n    total += num\nprint(total)  # 15\n```"
+      ],
+      "steps": [
+        "Choose `for` when you have a collection or fixed count, or `while` for condition-based repetition.",
+        "Indent the body consistently (4 spaces per PEP 8).",
+        "Update the condition variable inside `while` loops to avoid infinite loops."
+      ],
+      "follow_ups": ["Explain list comprehension", "Explain Python lists", "Give another example"]
+    },
+    {
+      "id": "python_lists",
+      "title": "Python Lists",
+      "category": "python",
+      "aliases": ["python list", "python lists", "list in python", "list"],
+      "keywords": ["python", "list", "lists", "mutable", "ordered", "append", "index", "slice"],
+      "summary": "A Python list is an ordered, mutable dynamic array capable of holding mixed or homogeneous elements.",
+      "simple": "A list is like a numbered to-do sheet where you can add, remove, sort, or change items whenever you want.",
+      "standard": "Lists use square brackets `[]`, support zero-based indexing, negative indexing (`items[-1]`), slicing (`items[1:3]`), and methods like `.append()`, `.pop()`, `.extend()`, and `.sort()`.",
+      "detailed": "CPython implements `list` as a resizable array of object pointers. Indexing `lst[i]` is **O(1)**, appending at the end is **amortized O(1)**, popping from the end is **O(1)**, while inserting or deleting at the front (`pop(0)`) is **O(n)** because elements shift. Use `collections.deque` for O(1) queue operations at both ends.",
+      "examples": [
+        "```python\nnums = [10, 20, 30]\nnums.append(40)\nprint(nums[0], nums[-1])  # 10 40\nprint(nums[1:3])          # [20, 30]\n```"
+      ],
+      "follow_ups": ["Compare list and tuple", "Explain list comprehension", "Explain Python dictionaries"]
+    },
+    {
+      "id": "python_tuples",
+      "title": "Python Tuples",
+      "category": "python",
+      "aliases": ["python tuple", "python tuples", "tuple"],
+      "keywords": ["python", "tuple", "tuples", "immutable", "ordered", "hashable"],
+      "summary": "A Python tuple is an ordered, **immutable** sequence commonly used for fixed records and dictionary keys.",
+      "simple": "A tuple is like a sealed list: once you put items inside parentheses `( )`, you cannot add, remove, or swap them.",
+      "standard": "Tuples are written with parentheses (e.g., `point = (3, 4)`). Because they cannot be modified in place, tuples of hashable items can be stored in sets or used as dictionary keys.",
+      "detailed": "Immutability lets Python allocate slightly less memory for tuples than lists and guarantees accidental mutation won't corrupt keys or fixed records (like `(row, col)` grid coordinates or function multi-return values). Note that a single-element tuple requires a trailing comma: `(42,)`.",
+      "examples": [
+        "```python\ncoords = (10, 20)\nx, y = coords  # tuple unpacking\nprint(x, y)    # 10 20\n```"
+      ],
+      "yes_no": "Yes — a Python tuple is immutable, meaning its length and element references cannot be changed after creation.",
+      "follow_ups": ["Compare list and tuple", "Explain Python lists", "Explain Python dictionaries"]
+    },
+    {
+      "id": "python_list_vs_tuple",
+      "title": "Python List vs Tuple",
+      "category": "python",
+      "aliases": ["list vs tuple", "list and tuple", "tuple vs list", "python tuples vs lists"],
+      "keywords": ["list", "tuple", "difference", "compare", "mutable", "immutable"],
+      "comparison_pair": ["Python List", "Python Tuple"],
+      "summary": "Lists are mutable (can change) and suited for dynamic collections; tuples are immutable (fixed) and slightly lighter, safer, and hashable.",
+      "simple": "Use a **list** when items will change (like a shopping list) and a **tuple** when values belong together permanently (like GPS coordinates).",
+      "standard": "| Feature | List `[]` | Tuple `()` |\n|---|---|---|\n| Mutability | Mutable (add/edit/remove) | Immutable (fixed) |\n| Memory | Slightly larger (over-allocates) | Smaller & slightly faster creation |\n| Hashable (dict key) | No | Yes (if elements are hashable) |\n| Typical use | Dynamic sequences of similar items | Fixed records & unpacking |",
+      "examples": [
+        "```python\ntasks = [\"read\", \"code\"]  # list: items change\npoint = (4, 7)            # tuple: fixed (x, y)\n```"
+      ],
+      "follow_ups": ["Explain Python lists", "Explain Python tuples", "Explain Python dictionaries"]
+    },
+    {
+      "id": "python_dicts",
+      "title": "Python Dictionaries",
+      "category": "python",
+      "aliases": ["python dictionary", "python dictionaries", "python dict", "dict"],
+      "keywords": ["python", "dict", "dictionary", "dictionaries", "key", "value", "hash", "map"],
+      "summary": "A Python dictionary (`dict`) maps unique hashable keys to values using a hash table, giving average O(1) lookup, insertion, and deletion.",
+      "simple": "Like a real dictionary or phonebook: look up a **key** (a name) and jump straight to its **value** (a phone number) without scanning every page.",
+      "standard": "Dictionaries use curly braces `{key: value}`. Since Python 3.7, `dict` guarantees **insertion order**. Common operations include `d.get(key, default)`, `d.keys()`, `d.values()`, and `d.items()`.",
+      "detailed": "Internally, CPython's `dict` is a compact open-addressed hash table with pseudo-random probing. Hashable keys (strings, ints, tuples of hashables) are hashed to bucket slots, giving amortized O(1) lookups (worst-case O(n) on pathological collisions). IntelliChat uses Python dicts extensively for inverted indexes, synonym maps, BK-Tree child edges, and IDF tables.",
+      "examples": [
+        "```python\nstudent = {\"name\": \"Maya\", \"score\": 92}\nprint(student.get(\"score\"))  # 92\nfor k, v in student.items():\n    print(k, \"->\", v)\n```"
+      ],
+      "yes_no": "Yes — since Python 3.7, dictionaries preserve insertion order as a guaranteed language specification.",
+      "follow_ups": ["Explain hash table", "Explain Python lists", "Give an example"]
+    },
+    {
+      "id": "python_sets",
+      "title": "Python Sets",
+      "category": "python",
+      "aliases": ["python set", "python sets"],
+      "keywords": ["python", "set", "sets", "unique", "union", "intersection", "jaccard"],
+      "summary": "A Python `set` is an unordered collection of unique hashable elements supporting fast O(1) membership checks and mathematical set operations.",
+      "simple": "A set is like a bag that automatically refuses duplicates — great for checking 'is this item in the bag?' super fast.",
+      "standard": "Sets support union (`|`), intersection (`&`), difference (`-`), and symmetric difference (`^`). That makes sets ideal for deduplication and similarity algorithms like **Jaccard similarity** (`len(a & b) / len(a | b)`).",
+      "examples": [
+        "```python\na = {\"python\", \"java\", \"c\"}\nb = {\"python\", \"rust\"}\nprint(a & b)  # {'python'}\nprint(a | b)  # {'python', 'java', 'c', 'rust'}\n```"
+      ],
+      "follow_ups": ["Explain Jaccard similarity", "Explain hash table"]
+    },
+    {
+      "id": "python_list_comp",
+      "title": "Python List Comprehension",
+      "category": "python",
+      "aliases": ["list comprehension", "python list comprehension", "dict comprehension"],
+      "keywords": ["list", "comprehension", "python", "concise", "filter", "map"],
+      "summary": "A list comprehension is a concise one-line syntax in Python for building a new list by transforming and/or filtering an iterable.",
+      "simple": "It is a compact shortcut for writing a short `for` loop that fills a new list.",
+      "standard": "Syntax: `[expression for item in iterable if condition]`. Python also supports dict comprehensions `{k: v for ...}` and set comprehensions `{x for ...}`.",
+      "examples": [
+        "```python\nsquares = [x * x for x in range(1, 6) if x % 2 == 1]\nprint(squares)  # [1, 9, 25]\n```"
+      ],
+      "follow_ups": ["Explain Python loops", "Explain Python lists"]
+    },
+    {
+      "id": "python_decorators",
+      "title": "Python Decorators",
+      "category": "python",
+      "aliases": ["decorator", "decorators", "python decorators"],
+      "keywords": ["decorator", "decorators", "wrapper", "python", "functools"],
+      "summary": "A decorator is a higher-order function that wraps another function or class to extend its behavior without modifying its body.",
+      "simple": "Think of a decorator like gift-wrapping a function: the gift inside stays the same, while the wrapper adds logging, timing, or caching around it.",
+      "standard": "Applied using `@decorator_name` above a `def` or `class`, it is syntactic sugar for `func = decorator_name(func)`. Use `@functools.wraps(func)` to preserve metadata like `__name__` and docstrings.",
+      "examples": [
+        "```python\nfrom functools import wraps\n\ndef announce(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {fn.__name__}\")\n        return fn(*args, **kwargs)\n    return wrapper\n\n@announce\ndef say_hi():\n    print(\"Hi!\")\n```"
+      ],
+      "follow_ups": ["Explain functions", "Explain Python"]
+    },
+    {
+      "id": "python_exceptions",
+      "title": "Python Exception Handling",
+      "category": "python",
+      "aliases": ["python exceptions", "exception handling", "try except"],
+      "keywords": ["exception", "exceptions", "try", "except", "finally", "raise", "python"],
+      "summary": "Python handles runtime errors gracefully using `try`, `except`, `else`, and `finally` blocks.",
+      "simple": "`try` runs risky code, `except` catches a problem cleanly instead of crashing, and `finally` always cleans up afterward.",
+      "standard": "Catch **specific** exception types (like `ValueError` or `ZeroDivisionError`) rather than bare `except:`. Use `else` for code that should run only when no exception occurred, and `finally` for guaranteed cleanup.",
+      "examples": [
+        "```python\ntry:\n    result = 10 / int(\"0\")\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero.\")\nexcept ValueError:\n    print(\"Please enter a valid integer.\")\nfinally:\n    print(\"Done.\")\n```"
+      ],
+      "follow_ups": ["Explain debugging", "Explain Python file handling"]
+    },
+    {
+      "id": "python_files",
+      "title": "Python File Handling",
+      "category": "python",
+      "aliases": ["python file handling", "file reading", "open file", "context manager"],
+      "keywords": ["file", "files", "open", "read", "write", "with", "utf-8", "python"],
+      "summary": "Python reads and writes files safely using the `with open(...)` context manager, which automatically closes the file handle.",
+      "simple": "Using `with open(...)` opens a file, lets you read or write text, and guarantees the file is closed properly when the block finishes.",
+      "standard": "Common modes are `'r'` (read), `'w'` (overwrite), `'a'` (append), and `'b'` (binary). Always specify `encoding='utf-8'` for portable text I/O across Windows, macOS, and Linux.",
+      "examples": [
+        "```python\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)\n```"
+      ],
+      "follow_ups": ["Explain Python exceptions", "Explain Python"]
+    },
+    {
+      "id": "python_pep8",
+      "title": "PEP 8",
+      "category": "python",
+      "aliases": ["pep 8", "pep8", "python style guide"],
+      "keywords": ["pep", "pep8", "style", "snake_case", "indentation", "convention"],
+      "summary": "PEP 8 is Python's official style guide promoting consistent, readable code across projects.",
+      "simple": "PEP 8 is a set of neat formatting rules so different Python programmers write code that looks clean and familiar.",
+      "standard": "Key PEP 8 rules: 4 spaces per indentation level (no tabs), `snake_case` for functions/variables, `PascalCase` for classes, `UPPER_CASE` for constants, clear blank lines around functions/classes, and concise readable lines.",
+      "follow_ups": ["Explain Python", "Explain functions"]
+    },
+    {
+      "id": "python_vs_java",
+      "title": "Python vs Java",
+      "category": "python",
+      "aliases": ["python vs java", "python and java", "java vs python"],
+      "keywords": ["python", "java", "compare", "difference", "versus", "vs"],
+      "comparison_pair": ["Python", "Java"],
+      "summary": "Python prioritizes concise syntax and rapid prototyping (dynamic typing); Java prioritizes strong static typing, portability on the JVM, and large-scale enterprise performance.",
+      "simple": "Python takes fewer lines and is easier for beginners; Java asks you to spell out types up front, which helps catch mistakes early in huge team projects.",
+      "standard": "| Feature | Python | Java |\n|---|---|---|\n| Typing | Dynamic, strong | Static, strong |\n| Verbosity | Concise | More verbose/explicit |\n| Runtime | CPython bytecode VM | JVM (with JIT compilation) |\n| Typical strengths | Scripting, prototyping, data, education | Enterprise backends, Android, high-throughput services |\n| Learning curve | Very gentle | Moderate |",
+      "examples": [
+        "Python: `print(\"Hello\")` vs Java: `class Main { public static void main(String[] a) { System.out.println(\"Hello\"); } }`"
+      ],
+      "follow_ups": ["Explain Python", "Explain Java", "Compare Python and C"]
+    },
+    {
+      "id": "python_vs_c",
+      "title": "Python vs C",
+      "category": "python",
+      "aliases": ["python vs c", "c vs python", "python and c"],
+      "keywords": ["python", "c", "compare", "difference", "speed", "memory", "faster"],
+      "comparison_pair": ["Python", "C"],
+      "summary": "C compiles to native machine code with manual memory control for maximum speed; Python is interpreted/bytecode-executed with automatic memory management for developer productivity.",
+      "simple": "C is like driving a manual race car (super fast, full control over memory); Python is like an automatic cruiser (easy to drive, handles memory for you).",
+      "standard": "| Feature | Python | C |\n|---|---|---|\n| Execution | Bytecode VM (interpreted) | Compiled native machine code |\n| Speed | Slower in pure loops | Very fast |\n| Memory | Automatic (garbage collected) | Manual (`malloc` / `free`, pointers) |\n| Paradigm | Multi-paradigm (OOP, functional) | Procedural |\n| Best for | Rapid apps, NLP logic, scripting | OS kernels, embedded systems, compilers |",
+      "yes_no": "Yes — C is typically much faster than pure Python for CPU-bound loops because it compiles directly to native machine code with low memory overhead.",
+      "follow_ups": ["Explain C programming", "Explain pointers", "Compare compiler and interpreter"]
+    },
+    {
+      "id": "java_overview",
+      "title": "Java",
+      "category": "java",
+      "aliases": ["java", "java programming", "java language"],
+      "keywords": ["java", "jvm", "object", "oriented", "gosling", "platform", "independent"],
+      "summary": "Java is a statically typed, class-based, object-oriented language created by James Gosling at Sun Microsystems (released in 1995) built on 'Write Once, Run Anywhere'.",
+      "simple": "Java is a structured programming language where code runs inside the Java Virtual Machine (JVM), letting the same compiled program run on Windows, macOS, and Linux.",
+      "standard": "Java compiles `.java` source files into platform-independent `.class` **bytecode**, which the **JVM** executes (and optimizes with Just-In-Time compilation). It offers automatic garbage collection, rich concurrency utilities, and strong static typing.",
+      "examples": [
+        "```java\npublic class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}\n```"
+      ],
+      "why": "Java is widely used for reliability, strong compile-time type checking, JVM performance, mature tooling, and cross-platform portability.",
+      "who": "Java was created by **James Gosling** and his team at Sun Microsystems.",
+      "when": "Java was first released publicly in **1995**.",
+      "where": "Java powers enterprise web backends, Android apps, banking systems, distributed tools, and academic CS courses.",
+      "yes_no": "Yes — Java is heavily object-oriented and uses automatic garbage collection to reclaim unused heap memory.",
+      "follow_ups": ["Explain JVM", "Compare Python and Java", "Explain Java collections"]
+    },
+    {
+      "id": "java_jvm",
+      "title": "JVM (Java Virtual Machine)",
+      "category": "java",
+      "aliases": ["jvm", "jdk", "jre", "java virtual machine"],
+      "keywords": ["jvm", "jdk", "jre", "bytecode", "jit", "garbage", "collector", "java"],
+      "summary": "The JVM executes Java bytecode on any operating system, handling memory management, garbage collection, and JIT optimization.",
+      "simple": "The JVM is a translator box installed on your computer that lets the same Java program run on Windows, Mac, or Linux unchanged.",
+      "standard": "- **JDK** (Development Kit): compiler (`javac`) + tools + JRE.\n- **JRE** (Runtime Environment): JVM + core libraries needed to run Java apps.\n- **JVM** (Virtual Machine): loads bytecode, verifies safety, runs Garbage Collection (GC), and JIT-compiles hot code paths to native machine code.",
+      "follow_ups": ["Explain Java", "Compare compiler and interpreter"]
+    },
+    {
+      "id": "java_collections",
+      "title": "Java Collections Framework",
+      "category": "java",
+      "aliases": ["java collections", "arraylist", "hashmap", "hashset"],
+      "keywords": ["java", "collections", "arraylist", "hashmap", "hashset", "linkedlist", "list", "map", "set"],
+      "summary": "Java's Collections Framework supplies reusable interfaces and data structures like `ArrayList`, `LinkedList`, `HashSet`, `HashMap`, and `PriorityQueue`.",
+      "simple": "It's Java's ready-made toolbox of smart containers so you don't have to build lists, stacks, or hash maps from scratch every time.",
+      "standard": "Core interfaces:\n- `List` (ordered, duplicates allowed): `ArrayList`, `LinkedList`\n- `Set` (unique items): `HashSet`, `TreeSet`\n- `Queue` / `Deque`: `ArrayDeque`, `PriorityQueue`\n- `Map` (key -> value): `HashMap`, `TreeMap`, `LinkedHashMap`.",
+      "examples": [
+        "```java\nMap<String, Integer> scores = new HashMap<>();\nscores.put(\"Alice\", 95);\nSystem.out.println(scores.get(\"Alice\"));\n```"
+      ],
+      "follow_ups": ["Explain hash table", "Explain Java", "Explain OOP"]
+    },
+    {
+      "id": "java_multithreading",
+      "title": "Java Multithreading",
+      "category": "java",
+      "aliases": ["java multithreading", "multithreading", "threads", "concurrency"],
+      "keywords": ["java", "thread", "threads", "multithreading", "concurrency", "synchronized", "runnable"],
+      "summary": "Multithreading executes multiple lightweight threads concurrently within one process to keep apps responsive and utilize multiple CPU cores.",
+      "simple": "Like multiple chefs sharing one kitchen so dishes cook in parallel — just be careful they don't grab the same pan at the exact same moment!",
+      "standard": "In Java, tasks implement `Runnable`/`Callable` and run via `Thread` or `ExecutorService`. Shared mutable state must be protected with synchronization (`synchronized`, locks, atomic classes) to avoid **race conditions** and **deadlocks**.",
+      "follow_ups": ["Explain Java", "Explain operating systems"]
+    },
+    {
+      "id": "java_vs_c",
+      "title": "Java vs C",
+      "category": "java",
+      "aliases": ["java vs c", "c vs java", "java and c"],
+      "keywords": ["java", "c", "compare", "difference", "versus", "vs"],
+      "comparison_pair": ["Java", "C"],
+      "summary": "C is procedural, compiled directly to machine code with manual memory control; Java is object-oriented, bytecode/JVM-based with automatic garbage collection.",
+      "standard": "| Feature | Java | C |\n|---|---|---|\n| Paradigm | Object-oriented | Procedural |\n| Memory | Garbage-collected | Manual (`malloc`/`free`) |\n| Pointers | Safe references only | Direct raw pointers |\n| Portability | Bytecode runs on any JVM | Recompile per target OS/CPU |\n| Speed | Fast (JIT) | Typically fastest / minimal runtime |",
+      "follow_ups": ["Explain Java", "Explain C programming", "Explain pointers"]
+    },
+    {
+      "id": "c_overview",
+      "title": "C Programming",
+      "category": "c_programming",
+      "aliases": ["c programming", "c language", "c", "ansi c"],
+      "keywords": ["c", "ritchie", "compiled", "procedural", "systems", "pointer", "memory", "low-level"],
+      "summary": "C is a fast, procedural, compiled programming language created by Dennis Ritchie in 1972 that gives direct control over memory and hardware.",
+      "simple": "C is a classic 'close to the metal' language — small, super fast, and foundational to operating systems, compilers, and embedded chips.",
+      "standard": "Created by **Dennis Ritchie** at Bell Labs (1972), C compiles straight to native machine code via compilers like `gcc`. It features static typing, pointers, manual heap management (`malloc`/`free`), structs, and header files (`#include <stdio.h>`).",
+      "examples": [
+        "```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}\n```"
+      ],
+      "why": "Learning C teaches how memory, pointers, stack frames, arrays, and compilation really work under the hood.",
+      "who": "C was developed by **Dennis Ritchie** at Bell Labs.",
+      "when": "C was developed in **1972**.",
+      "where": "C powers OS kernels (Linux, Windows components), embedded microcontrollers, databases, game engines, and language runtimes (like CPython!).",
+      "follow_ups": ["Explain pointers", "Explain C memory management", "Compare Python and C"]
+    },
+    {
+      "id": "c_pointers",
+      "title": "Pointers in C",
+      "category": "c_programming",
+      "aliases": ["pointer", "pointers", "c pointers", "pointers in c"],
+      "keywords": ["pointer", "pointers", "address", "dereference", "c", "memory"],
+      "summary": "A pointer is a variable that stores the **memory address** of another variable.",
+      "simple": "If a variable is a house holding a value, a pointer is a slip of paper with that house's street address written on it.",
+      "standard": "Use `&x` (address-of) to get a variable's memory address and `*p` (dereference) to read or modify the value stored at that address. Always initialize pointers (e.g., to `NULL`) and check bounds before dereferencing.",
+      "detailed": "Pointers enable call-by-reference updates, dynamic arrays, linked data structures (linked lists, trees, graphs), and efficient zero-copy passing of large structs. Uninitialized, dangling, or out-of-bounds pointers cause **undefined behavior** and **segmentation faults**.",
+      "examples": [
+        "```c\n#include <stdio.h>\nint main(void) {\n    int x = 42;\n    int *p = &x;        // p stores address of x\n    *p = 100;           // modifies x via pointer\n    printf(\"%d\\n\", x);  // 100\n    return 0;\n}\n```"
+      ],
+      "why": "Pointers allow dynamic memory allocation, linked data structures, and passing large data without copying.",
+      "how": "`&` fetches an address, `int *p` declares a pointer to an `int`, and `*p` accesses the value at that address.",
+      "follow_ups": ["Explain C memory management", "Explain linked list", "Explain debugging"]
+    },
+    {
+      "id": "c_memory",
+      "title": "C Memory Management (malloc / free)",
+      "category": "c_programming",
+      "aliases": ["malloc", "free", "calloc", "realloc", "c memory management", "dynamic memory"],
+      "keywords": ["malloc", "calloc", "realloc", "free", "heap", "stack", "leak", "memory", "c"],
+      "summary": "C manages dynamic heap memory manually using `malloc`, `calloc`, `realloc`, and `free` from `<stdlib.h>`.",
+      "simple": "When you need memory whose size isn't known until runtime, you *borrow* it from the heap with `malloc`, and you must *return* it with `free` when done.",
+      "standard": "- **Stack memory**: automatic, fast, holds local variables (freed when function returns).\n- **Heap memory**: manually allocated (`malloc`/`calloc`), persists until explicitly released with `free()`.\n\nAlways check if `malloc` returned `NULL`, never `free` twice, and set freed pointers to `NULL` to avoid dangling pointers.",
+      "examples": [
+        "```c\n#include <stdlib.h>\nint *arr = malloc(5 * sizeof(int));\nif (arr != NULL) {\n    arr[0] = 10;\n    free(arr);\n    arr = NULL;\n}\n```"
+      ],
+      "follow_ups": ["Explain pointers", "Explain C compilation"]
+    },
+    {
+      "id": "c_structs",
+      "title": "Structs in C",
+      "category": "c_programming",
+      "aliases": ["struct", "structs", "c struct", "c structs"],
+      "keywords": ["struct", "structure", "fields", "record", "c"],
+      "summary": "A `struct` groups related variables of possibly different types under a single named record in C.",
+      "simple": "A struct is like an index card with labeled boxes (name, age, grade) bundled into one single card.",
+      "examples": [
+        "```c\ntypedef struct {\n    char name[32];\n    int age;\n} Student;\n\nStudent s = {\"Neha\", 20};\n```"
+      ],
+      "follow_ups": ["Explain C programming", "Explain pointers"]
+    },
+    {
+      "id": "c_compilation",
+      "title": "C Compilation Process",
+      "category": "c_programming",
+      "aliases": ["c compilation", "compile c", "header files", "gcc"],
+      "keywords": ["compile", "compilation", "gcc", "preprocessor", "linker", "object", "header", "c"],
+      "summary": "Compiling C converts source code into an executable through 4 stages: preprocessing, compilation, assembly, and linking.",
+      "steps": [
+        "**Preprocessing**: Expands `#include` headers and `#define` macros.",
+        "**Compilation**: Translates C code into assembly language and checks syntax/types.",
+        "**Assembly**: Converts assembly instructions into binary object code (`.o`/`.obj`).",
+        "**Linking**: Combines your object files and libraries (e.g., `libc`) into the final executable."
+      ],
+      "examples": [
+        "```bash\ngcc -Wall -Wextra main.c -o main\n./main\n```"
+      ],
+      "follow_ups": ["Compare compiler and interpreter", "Explain C programming"]
+    },
+    {
+      "id": "ds_overview",
+      "title": "Data Structures",
+      "category": "data_structures",
+      "aliases": ["data structure", "data structures", "dsa"],
+      "keywords": ["data", "structure", "structures", "organize", "store", "array", "stack", "queue", "tree", "graph"],
+      "summary": "Data structures are specialized formats for organizing, storing, and accessing data efficiently according to the operations an algorithm needs.",
+      "simple": "Just like you arrange books on a shelf, plates in a stack, or contacts in an indexed book, choosing the right container makes finding and updating data much faster.",
+      "standard": "Common categories:\n- **Linear**: Arrays, Linked Lists, Stacks (LIFO), Queues (FIFO)\n- **Hash-based**: Hash Tables / Dictionaries, Sets\n- **Hierarchical**: Binary Trees, BSTs, Heaps, Tries\n- **Relational**: Graphs (adjacency lists/matrices)",
+      "examples": [
+        "IntelliChat uses a **BK-Tree** for spell checking, a **word Trie** for synonym phrases, a **hash-map inverted index** for KB retrieval, and a **bounded deque** for chat history."
+      ],
+      "why": "The right data structure can turn a slow O(n²) program into an instant O(n log n) or O(1) lookup solution.",
+      "follow_ups": ["Compare array and linked list", "Compare stack and queue", "Explain hash table"]
+    },
+    {
+      "id": "ds_array",
+      "title": "Array",
+      "category": "data_structures",
+      "aliases": ["array", "arrays"],
+      "keywords": ["array", "arrays", "contiguous", "index", "fixed", "size", "elements"],
+      "summary": "An array stores elements in **contiguous memory slots**, providing O(1) random access by index.",
+      "simple": "Think of a row of numbered lockers right next to each other — knowing locker #5 takes you directly there in one step.",
+      "standard": "Access `arr[i]` is **O(1)** via `base + i * element_size`. In C, arrays have a fixed size (`int a[10]`); dynamic arrays (`list` in Python, `ArrayList` in Java) grow by resizing. Inserting/deleting in the middle takes **O(n)** due to shifting.",
+      "yes_no": "Yes — raw arrays in C have a fixed size determined at allocation time (unless dynamically resized with `realloc`).",
+      "follow_ups": ["Compare array and linked list", "Explain binary search"]
+    },
+    {
+      "id": "ds_linked_list",
+      "title": "Linked List",
+      "category": "data_structures",
+      "aliases": ["linked list", "linked lists", "singly linked list", "doubly linked list"],
+      "keywords": ["linked", "list", "node", "pointer", "head", "next", "dynamic"],
+      "summary": "A linked list stores elements in nodes where each node holds data and a pointer/reference to the next (and optionally previous) node.",
+      "simple": "Like a treasure hunt: each clue card holds a treasure piece plus directions telling you where to find the very next card.",
+      "standard": "Unlike arrays, nodes need not sit contiguously in memory. Inserting or deleting at a known node/head is **O(1)**, while indexing/searching by position takes **O(n)** traversal from `head`.",
+      "examples": [
+        "```python\nclass Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n```"
+      ],
+      "follow_ups": ["Compare array and linked list", "Explain pointers"]
+    },
+    {
+      "id": "ds_array_vs_linked_list",
+      "title": "Array vs Linked List",
+      "category": "data_structures",
+      "aliases": ["array vs linked list", "array and linked list", "linked list vs array"],
+      "keywords": ["array", "linked", "list", "compare", "difference"],
+      "comparison_pair": ["Array", "Linked List"],
+      "summary": "Arrays excel at O(1) indexed access and CPU cache locality; linked lists excel at O(1) insertion/deletion at the head or given node without shifting.",
+      "standard": "| Operation / Trait | Array | Linked List |\n|---|---|---|\n| Access by index | O(1) | O(n) |\n| Insert/delete at head | O(n) | O(1) |\n| Memory layout | Contiguous (cache-friendly) | Scattered nodes + pointer overhead |\n| Size | Fixed (or amortized resize) | Grows/shrinks node by node |",
+      "follow_ups": ["Explain array", "Explain linked list", "Explain stack"]
+    },
+    {
+      "id": "ds_stack",
+      "title": "Stack (LIFO)",
+      "category": "data_structures",
+      "aliases": ["stack", "stacks", "lifo"],
+      "keywords": ["stack", "stacks", "lifo", "push", "pop", "peek", "overflow"],
+      "summary": "A stack is a linear **LIFO** (Last-In, First-Out) data structure where additions (`push`) and removals (`pop`) happen at the same top end.",
+      "simple": "Think of a stack of cafeteria plates: the last plate you place on top is the very first plate you pick up.",
+      "standard": "Core operations — `push(x)`, `pop()`, and `peek()` — all run in **O(1)** time. Calling `pop()` on an empty stack causes **underflow**; exceeding capacity (or recursive call depth) causes **stack overflow**.",
+      "examples": [
+        "Real-world uses: **Undo/Redo**, browser Back history, function **call stack**, DFS traversal, and balanced parenthesis checking.",
+        "```python\nstack = []\nstack.append(\"A\")  # push\nstack.append(\"B\")\nprint(stack.pop()) # B (LIFO)\n```"
+      ],
+      "why": "LIFO order naturally reverses sequences and remembers the most recent nested state (like active function calls).",
+      "where": "Used in call stacks, undo features, expression evaluation, DFS, and syntax/bracket validators.",
+      "yes_no": "Yes — a stack can overflow when its fixed capacity (or call-stack depth limit in recursion) is exceeded.",
+      "follow_ups": ["Compare stack and queue", "Explain recursion", "Explain DFS"]
+    },
+    {
+      "id": "ds_queue",
+      "title": "Queue (FIFO)",
+      "category": "data_structures",
+      "aliases": ["queue", "queues", "fifo", "deque"],
+      "keywords": ["queue", "queues", "fifo", "enqueue", "dequeue", "deque"],
+      "summary": "A queue is a linear **FIFO** (First-In, First-Out) data structure where elements enter at the rear (`enqueue`) and leave from the front (`dequeue`).",
+      "simple": "Just like a ticket line at a movie theater: the first person to join the line is the first person served.",
+      "standard": "Using a linked list, circular buffer, or Python's `collections.deque`, both `enqueue` and `dequeue` run in **O(1)** time (avoid Python `list.pop(0)`, which is O(n)).",
+      "examples": [
+        "Real-world uses: printer job queues, OS CPU scheduling, network packet buffers, and **BFS** graph traversal.",
+        "```python\nfrom collections import deque\nq = deque()\nq.append(\"job1\")     # enqueue\nq.append(\"job2\")\nprint(q.popleft())  # job1 (FIFO)\n```"
+      ],
+      "where": "Used in task scheduling, print queues, web request buffers, and Breadth-First Search (BFS).",
+      "follow_ups": ["Compare stack and queue", "Explain BFS"]
+    },
+    {
+      "id": "ds_stack_vs_queue",
+      "title": "Stack vs Queue",
+      "category": "data_structures",
+      "aliases": ["stack vs queue", "stack and queue", "queue vs stack", "lifo vs fifo"],
+      "keywords": ["stack", "queue", "lifo", "fifo", "compare", "difference"],
+      "comparison_pair": ["Stack", "Queue"],
+      "summary": "A stack uses **LIFO** (last in, first out); a queue uses **FIFO** (first in, first out).",
+      "simple": "A stack is a pile of plates (top plate comes off first). A queue is a checkout line (first person leaves first).",
+      "standard": "| Feature | Stack | Queue |\n|---|---|---|\n| Order | LIFO (Last-In, First-Out) | FIFO (First-In, First-Out) |\n| Operations | `push`, `pop`, `peek` (O(1)) | `enqueue`, `dequeue` (O(1)) |\n| Ends used | One end (top) | Two ends (rear in, front out) |\n| Classic algorithm | DFS, call stack, Undo | BFS, scheduling, buffering |",
+      "follow_ups": ["Explain stack", "Explain queue", "Compare BFS and DFS"]
+    },
+    {
+      "id": "ds_hash_table",
+      "title": "Hash Table",
+      "category": "data_structures",
+      "aliases": ["hash table", "hash map", "hashmap", "hash tables"],
+      "keywords": ["hash", "table", "map", "collision", "bucket", "chaining", "probing", "lookup"],
+      "summary": "A hash table maps keys to array buckets using a hash function, delivering **average O(1)** lookup, insertion, and deletion.",
+      "simple": "Instead of searching every drawer for your passport, a hash function instantly calculates the exact drawer number from the word 'passport'.",
+      "standard": "When two different keys land on the same bucket (**hash collision**), tables resolve it using **separate chaining** (linked lists/buckets per slot) or **open addressing** (linear/quadratic probing). Resizing when the load factor grows keeps operations amortized O(1).",
+      "examples": [
+        "Python `dict`, Python `set`, Java `HashMap`, database indexes, caches, and IntelliChat's inverted KB index."
+      ],
+      "why": "Hash tables offer near-instant O(1) average key lookup instead of O(n) scanning or O(log n) tree lookup.",
+      "when": "Use a hash map whenever you need fast membership tests, counting, caching, or key-to-value lookup without requiring sorted key order.",
+      "where": "Used in dictionaries, caches, symbol tables, deduplication, and inverted search indexes.",
+      "follow_ups": ["Explain Python dictionaries", "Explain Big-O complexity"]
+    },
+    {
+      "id": "ds_binary_tree",
+      "title": "Binary Tree & BST",
+      "category": "data_structures",
+      "aliases": ["binary tree", "bst", "binary search tree", "tree", "trees"],
+      "keywords": ["tree", "trees", "binary", "bst", "root", "leaf", "inorder", "preorder", "postorder"],
+      "summary": "A binary tree is a hierarchical structure where each node has at most two children (left and right). A **BST** keeps smaller keys left and larger keys right.",
+      "simple": "Like an upside-down family tree where each branch splits into at most two smaller branches — and in a BST, everything smaller goes left and bigger goes right.",
+      "standard": "In a balanced **Binary Search Tree (BST)** (such as AVL or Red-Black trees), search, insert, and delete run in **O(log n)**. If unbalanced (e.g., inserting already-sorted keys), a BST degrades to a linked list with **O(n)** operations. Standard traversals: Inorder (gives sorted order in a BST), Preorder, Postorder, and Level-order (BFS).",
+      "where": "Used in file systems, HTML DOM, syntax trees, database B-trees, and sorted maps.",
+      "follow_ups": ["Compare tree and graph", "Explain BFS", "Explain DFS"]
+    },
+    {
+      "id": "ds_heap",
+      "title": "Heap (Priority Queue)",
+      "category": "data_structures",
+      "aliases": ["heap", "min heap", "max heap", "priority queue"],
+      "keywords": ["heap", "min", "max", "priority", "queue", "heapsort"],
+      "summary": "A binary heap is a complete binary tree satisfying the heap property (parent <= children for min-heap, >= for max-heap), ideal for priority queues.",
+      "simple": "Like an emergency room line where the most urgent patient is always moved straight to the front.",
+      "standard": "Stored compactly in an array (`left=2i+1`, `right=2i+2`, `parent=(i-1)//2`). Finding the min/max is **O(1)**; inserting or popping the top is **O(log n)**.",
+      "where": "Used in Dijkstra's algorithm, CPU task scheduling, Huffman coding, and Heap Sort.",
+      "follow_ups": ["Explain Dijkstra's algorithm", "Explain sorting algorithms"]
+    },
+    {
+      "id": "ds_graph",
+      "title": "Graph",
+      "category": "data_structures",
+      "aliases": ["graph", "graphs", "adjacency list", "adjacency matrix"],
+      "keywords": ["graph", "graphs", "vertex", "edge", "directed", "undirected", "weighted"],
+      "summary": "A graph consists of **vertices (nodes)** connected by **edges**, which can be directed or undirected, weighted or unweighted.",
+      "simple": "Like a map of cities (nodes) connected by roads (edges), where each road may have a travel time or distance (weight).",
+      "standard": "Common representations:\n- **Adjacency list**: O(V + E) space — best for sparse graphs.\n- **Adjacency matrix**: O(V²) space — O(1) edge lookup, best for dense graphs.",
+      "examples": [
+        "Real-life graphs: road navigation maps, social networks, web links, package dependency trees, and computer networks."
+      ],
+      "follow_ups": ["Compare tree and graph", "Compare BFS and DFS", "Explain Dijkstra's algorithm"]
+    },
+    {
+      "id": "ds_tree_vs_graph",
+      "title": "Tree vs Graph",
+      "category": "data_structures",
+      "aliases": ["tree vs graph", "graph vs tree", "tree and graph"],
+      "keywords": ["tree", "graph", "difference", "compare", "cycle", "root"],
+      "comparison_pair": ["Tree", "Graph"],
+      "summary": "Every tree is a connected **acyclic** graph with `V - 1` edges and a hierarchical structure; general graphs may contain cycles, disconnected parts, and multiple paths.",
+      "standard": "| Feature | Tree | Graph |\n|---|---|---|\n| Cycles | Never (acyclic) | Allowed |\n| Edges | Always `V - 1` | Any number |\n| Root | Typically has a root | No root required |\n| Paths between two nodes | Exactly one unique path | Zero, one, or many |",
+      "follow_ups": ["Explain graph", "Explain binary tree"]
+    },
+    {
+      "id": "ds_trie",
+      "title": "Trie (Prefix Tree)",
+      "category": "data_structures",
+      "aliases": ["trie", "tries", "prefix tree"],
+      "keywords": ["trie", "tries", "prefix", "tree", "autocomplete", "phrase"],
+      "summary": "A Trie is a tree where edges represent characters or tokens, enabling fast O(L) prefix lookup where `L` is the query length.",
+      "simple": "Like an autocomplete tree: words that start the same way share the same starting branches, so you find prefixes instantly without scanning every word.",
+      "standard": "Tries trade extra memory for lookup speed independent of dictionary size. IntelliChat uses a **word-level Trie** inside `SynonymManager` to greedily match the longest canonical multi-word phrase (like *\"tell me about\"* -> *\"explain\"*).",
+      "where": "Used in autocomplete, spell checkers, IP routing tables, and multi-word phrase matching.",
+      "follow_ups": ["Explain BK-Tree", "Explain IntelliChat"]
+    },
+    {
+      "id": "ds_bktree",
+      "title": "BK-Tree (Burkhard-Keller Tree)",
+      "category": "algorithms",
+      "aliases": ["bk tree", "bk-tree", "burkhard keller tree"],
+      "keywords": ["bk", "tree", "bktree", "triangle", "inequality", "spell", "fuzzy", "distance"],
+      "summary": "A BK-Tree is a metric tree that organizes words by discrete edit distance and uses the triangle inequality to prune irrelevant branches during fuzzy search.",
+      "simple": "Instead of comparing a misspelled word to *every* dictionary word, a BK-Tree jumps straight to the distance range where valid corrections could possibly live.",
+      "standard": "Each edge stores the exact edit distance `d(parent, child)`. When searching for query `q` within max distance `k`, if `d(q, node) = D`, only child edges in `[D - k, D + k]` can satisfy `d(q, descendant) <= k`. IntelliChat uses a pure-Python **BK-Tree** in `chatbot/spell_checker.py`.",
+      "follow_ups": ["Explain Levenshtein distance", "Explain IntelliChat"]
+    },
+    {
+      "id": "algo_overview",
+      "title": "Algorithms",
+      "category": "algorithms",
+      "aliases": ["algorithm", "algorithms", "sorting algorithms"],
+      "keywords": ["algorithm", "algorithms", "steps", "sorting", "searching", "finite", "correctness"],
+      "summary": "An algorithm is a finite, unambiguous, step-by-step procedure for solving a well-defined computational problem.",
+      "simple": "Like a recipe: clear ingredients (input), exact steps in order, guaranteed to finish, and produces a reliable dish (output).",
+      "standard": "Good algorithms satisfy **finiteness, definiteness, input/output, and effectiveness**, and are analyzed using **time complexity** and **space complexity** (Big-O). Major paradigms include divide-and-conquer, greedy, dynamic programming, backtracking, and graph traversal.",
+      "examples": [
+        "Sorting: Bubble, Insertion, Selection, Merge, Quick, Heap Sort",
+        "Searching: Linear Search, Binary Search",
+        "NLP in IntelliChat: Levenshtein Distance, Damerau-Levenshtein, Jaccard Similarity, LCS, IDF weighting"
+      ],
+      "steps": [
+        "Clearly define the inputs, outputs, and constraints.",
+        "Design the step-by-step logic (or pseudocode) covering edge cases.",
+        "Prove or verify correctness with sample traces.",
+        "Analyze time and space complexity (Big-O)."
+      ],
+      "follow_ups": ["Explain Big-O complexity", "Explain binary search", "Compare merge sort and quick sort"]
+    },
+    {
+      "id": "algo_big_o",
+      "title": "Big-O Time & Space Complexity",
+      "category": "algorithms",
+      "aliases": ["big o", "big-o", "time complexity", "space complexity", "big o notation"],
+      "keywords": ["big", "notation", "time", "space", "complexity", "asymptotic", "worst", "case"],
+      "summary": "Big-O notation describes how an algorithm's runtime or memory usage grows asymptotically as the input size `n` increases.",
+      "simple": "Big-O tells you how fast an algorithm slows down when your data grows huge — ignoring tiny machine details.",
+      "standard": "From fastest to slowest growth:\n- **O(1)** Constant (hash lookup, array index)\n- **O(log n)** Logarithmic (binary search)\n- **O(n)** Linear (single loop / linear search)\n- **O(n log n)** Linearithmic (merge sort, average quick sort)\n- **O(n²)** Quadratic (bubble/insertion sort, nested loops)\n- **O(2ⁿ)** Exponential (naive Fibonacci)\n- **O(n!)** Factorial (brute-force permutations)",
+      "why": "Hardware speeds vary, but Big-O reveals whether an algorithm will scale gracefully to millions of records or stall.",
+      "follow_ups": ["Compare linear search and binary search", "Explain merge sort"]
+    },
+    {
+      "id": "algo_bubble_sort",
+      "title": "Bubble Sort",
+      "category": "algorithms",
+      "aliases": ["bubble sort", "bubblesort"],
+      "keywords": ["bubble", "sort", "swap", "adjacent", "sorting"],
+      "summary": "Bubble Sort repeatedly swaps adjacent out-of-order elements so the largest unsorted value 'bubbles' to the end each pass.",
+      "simple": "Walk down a row comparing neighbors: whenever the left item is bigger than the right item, swap them — repeat until sorted.",
+      "standard": "- **Time**: O(n²) worst/average, O(n) best (with early-exit swapped flag)\n- **Space**: O(1) in-place\n- **Stable**: Yes\nGreat for teaching sorting concepts, rarely used in production for large arrays.",
+      "examples": [
+        "```python\ndef bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        swapped = False\n        for j in range(0, n - i - 1):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr\n```"
+      ],
+      "steps": [
+        "Start at index 0 and compare adjacent pairs `(arr[j], arr[j+1])`.",
+        "Swap if the left element is greater than the right.",
+        "After pass `i`, the last `i+1` elements are in their final sorted positions.",
+        "Stop early if a full pass makes zero swaps."
+      ],
+      "follow_ups": ["Compare merge sort and quick sort", "Explain insertion sort"]
+    },
+    {
+      "id": "algo_insertion_sort",
+      "title": "Insertion Sort",
+      "category": "algorithms",
+      "aliases": ["insertion sort", "insertionsort"],
+      "keywords": ["insertion", "sort", "cards", "shift", "nearly", "sorted"],
+      "summary": "Insertion Sort builds a sorted prefix one element at a time by shifting larger elements right and inserting the current key in place.",
+      "simple": "Just like sorting playing cards in your hand: pick the next card and slide it left until it lands in the right spot.",
+      "standard": "- **Time**: O(n²) worst/average, **O(n)** best (already/nearly sorted)\n- **Space**: O(1) in-place\n- **Stable**: Yes — often used for small subarrays inside hybrid sorts like Timsort!",
+      "follow_ups": ["Explain bubble sort", "Explain merge sort"]
+    },
+    {
+      "id": "algo_selection_sort",
+      "title": "Selection Sort",
+      "category": "algorithms",
+      "aliases": ["selection sort", "selectionsort"],
+      "keywords": ["selection", "sort", "minimum", "swap"],
+      "summary": "Selection Sort repeatedly finds the minimum element in the unsorted suffix and swaps it into the next sorted slot.",
+      "standard": "- **Time**: O(n²) in all cases (best, average, worst)\n- **Space**: O(1) in-place\n- **Swaps**: At most `n - 1` swaps (useful only when writes are very expensive)\n- **Stable**: No (standard swap implementation).",
+      "follow_ups": ["Explain insertion sort", "Explain bubble sort"]
+    },
+    {
+      "id": "algo_merge_sort",
+      "title": "Merge Sort",
+      "category": "algorithms",
+      "aliases": ["merge sort", "mergesort"],
+      "keywords": ["merge", "sort", "divide", "conquer", "stable"],
+      "summary": "Merge Sort is a stable divide-and-conquer algorithm that recursively splits an array in half, sorts each half, and merges them in **guaranteed O(n log n)** time.",
+      "simple": "Keep splitting the pile of cards in half until each pile has 1 card, then zip sorted pairs back together neatly.",
+      "standard": "- **Time**: O(n log n) best, average, AND worst case\n- **Space**: O(n) auxiliary buffer for merging\n- **Stable**: Yes\nIdeal for linked lists, external sorting on disk, and predictability when worst-case guarantees matter.",
+      "examples": [
+        "```python\ndef merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    merged, i, j = [], 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i]); i += 1\n        else:\n            merged.append(right[j]); j += 1\n    return merged + left[i:] + right[j:]\n```"
+      ],
+      "steps": [
+        "Base case: an array of length 0 or 1 is already sorted.",
+        "Split the array at `mid = len(arr) // 2`.",
+        "Recursively sort the left and right halves.",
+        "Merge the two sorted halves using two pointers comparing heads."
+      ],
+      "when": "Choose Merge Sort when you need guaranteed O(n log n) worst-case performance or **stability** (preserving relative order of equal keys).",
+      "follow_ups": ["Compare merge sort and quick sort", "Explain divide and conquer"]
+    },
+    {
+      "id": "algo_quick_sort",
+      "title": "Quick Sort",
+      "category": "algorithms",
+      "aliases": ["quick sort", "quicksort"],
+      "keywords": ["quick", "sort", "pivot", "partition", "divide", "conquer"],
+      "summary": "Quick Sort picks a **pivot**, partitions elements into smaller and larger groups around it, and recursively sorts both sides in-place.",
+      "simple": "Pick one person's height as the pivot, put everyone shorter on the left and taller on the right, then repeat for each group.",
+      "standard": "- **Time**: O(n log n) best/average, **O(n²)** worst (poor pivot on already-sorted input — mitigated by random/median-of-three pivots)\n- **Space**: O(log n) average call stack (in-place partitioning)\n- **Stable**: Typically No.",
+      "steps": [
+        "Choose a pivot element (ideally random or median-of-three).",
+        "Partition: move elements <= pivot left and > pivot right.",
+        "Place the pivot in its final sorted slot.",
+        "Recursively quick-sort the left and right subarrays."
+      ],
+      "yes_no": "No — Quick Sort does not always run fast: its worst case is O(n²) if pivots repeatedly split unevenly, though randomized/median-of-three pivots make O(n log n) overwhelmingly likely.",
+      "follow_ups": ["Compare merge sort and quick sort", "Explain divide and conquer"]
+    },
+    {
+      "id": "algo_merge_vs_quick",
+      "title": "Merge Sort vs Quick Sort",
+      "category": "algorithms",
+      "aliases": ["merge sort vs quick sort", "quick sort vs merge sort", "merge sort and quick sort"],
+      "keywords": ["merge", "quick", "sort", "compare", "difference", "faster", "stable"],
+      "comparison_pair": ["Merge Sort", "Quick Sort"],
+      "summary": "Merge Sort guarantees O(n log n) worst-case time and stability using O(n) extra space; Quick Sort is in-place with great cache speed and O(n log n) average time, but O(n²) worst-case.",
+      "standard": "| Feature | Merge Sort | Quick Sort |\n|---|---|---|\n| Worst-case time | O(n log n) | O(n²) (bad pivot) |\n| Average time | O(n log n) | O(n log n) (often faster constants) |\n| Extra space | O(n) | O(log n) stack |\n| Stable | Yes | Usually No |\n| Best for | Linked lists, external sort, stability | In-memory arrays with good pivot choice |",
+      "follow_ups": ["Explain merge sort", "Explain quick sort"]
+    },
+    {
+      "id": "algo_linear_search",
+      "title": "Linear Search",
+      "category": "algorithms",
+      "aliases": ["linear search", "sequential search"],
+      "keywords": ["linear", "search", "sequential", "scan"],
+      "summary": "Linear Search checks every element one by one from start to finish until it finds the target or reaches the end (**O(n)**).",
+      "simple": "Like checking every book on an unorganized shelf from left to right until you spot the title you want.",
+      "standard": "- **Works on**: Sorted OR unsorted data\n- **Time**: O(1) best, O(n) average/worst\n- **Space**: O(1)",
+      "follow_ups": ["Compare linear search and binary search", "Explain binary search"]
+    },
+    {
+      "id": "algo_binary_search",
+      "title": "Binary Search",
+      "category": "algorithms",
+      "aliases": ["binary search"],
+      "keywords": ["binary", "search", "sorted", "half", "log", "mid", "divide"],
+      "summary": "Binary Search finds a target in a **sorted** array by repeatedly checking the middle element and discarding half the remaining search space in **O(log n)** time.",
+      "simple": "Think of guessing a number from 1 to 100: guess 50 first — 'too high' instantly eliminates 50 numbers in a single guess!",
+      "standard": "- **Prerequisite**: Input MUST be sorted (with O(1) random access).\n- **Time**: O(1) best, **O(log n)** average/worst (1,000,000 items take at most ~20 comparisons!).\n- **Space**: O(1) iterative, O(log n) recursive.",
+      "examples": [
+        "```python\ndef binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```"
+      ],
+      "steps": [
+        "Set `low = 0` and `high = len(arr) - 1`.",
+        "Compute `mid = low + (high - low) // 2`.",
+        "If `arr[mid] == target`, return `mid`.",
+        "If `arr[mid] < target`, search right (`low = mid + 1`); otherwise search left (`high = mid - 1`).",
+        "Repeat until `low > high` (return `-1` if not found)."
+      ],
+      "why": "Because halving the search interval each step makes logarithmic growth extraordinarily fast even on millions of items.",
+      "when": "Use Binary Search whenever data is already sorted or searched repeatedly (amortizing the sorting cost).",
+      "where": "Used in library search functions, database B-tree lookups, git bisect, and debugging ranges.",
+      "follow_ups": ["Compare linear search and binary search", "Explain Big-O complexity"]
+    },
+    {
+      "id": "algo_linear_vs_binary",
+      "title": "Linear Search vs Binary Search",
+      "category": "algorithms",
+      "aliases": ["linear search vs binary search", "binary search vs linear search", "compare linear search and binary search"],
+      "keywords": ["linear", "binary", "search", "compare", "difference", "faster"],
+      "comparison_pair": ["Linear Search", "Binary Search"],
+      "summary": "Linear search works on any list in O(n); binary search requires sorted random-access data and runs in O(log n).",
+      "standard": "| Feature | Linear Search | Binary Search |\n|---|---|---|\n| Sorted required? | No | Yes |\n| Time complexity | O(n) | O(log n) |\n| Best for | Tiny or unsorted lists searched once | Large sorted lists searched often |",
+      "yes_no": "Yes — Binary Search is asymptotically much faster than Linear Search (O(log n) vs O(n)) on sorted data.",
+      "follow_ups": ["Explain binary search", "Explain Big-O complexity"]
+    },
+    {
+      "id": "algo_bfs",
+      "title": "Breadth-First Search (BFS)",
+      "category": "algorithms",
+      "aliases": ["bfs", "breadth first search", "breadth-first search"],
+      "keywords": ["bfs", "breadth", "first", "search", "queue", "shortest", "path", "level"],
+      "summary": "BFS explores a graph or tree **level by level** using a **Queue (FIFO)** and guarantees the shortest path in unweighted graphs.",
+      "simple": "Like ripples spreading out on water: visit all direct neighbors first, then neighbors two steps away, and so on.",
+      "standard": "- **Data structure**: Queue (FIFO) + `visited` set.\n- **Time**: O(V + E) with adjacency lists.\n- **Space**: O(V).\n- **Shortest path**: Yes, for **unweighted** graphs (fewest edges).",
+      "steps": [
+        "Enqueue the start node and mark it visited.",
+        "Dequeue the front node and process it.",
+        "Enqueue every unvisited neighbor and mark each visited.",
+        "Repeat until the queue is empty."
+      ],
+      "when": "Use BFS to find the shortest path in an unweighted graph, level-order tree traversal, or nearby nodes.",
+      "yes_no": "Yes — BFS uses a Queue (FIFO) to explore nodes layer by layer.",
+      "follow_ups": ["Compare BFS and DFS", "Explain queue", "Explain Dijkstra's algorithm"]
+    },
+    {
+      "id": "algo_dfs",
+      "title": "Depth-First Search (DFS)",
+      "category": "algorithms",
+      "aliases": ["dfs", "depth first search", "depth-first search"],
+      "keywords": ["dfs", "depth", "first", "search", "stack", "recursion", "backtracking"],
+      "summary": "DFS explores as deep as possible down each branch before backtracking, implemented with a **Stack (LIFO)** or recursion.",
+      "simple": "Like solving a maze by always following one corridor until you hit a dead end, then backing up to the last fork.",
+      "standard": "- **Data structure**: Stack (explicit or recursive call stack) + `visited` set.\n- **Time**: O(V + E).\n- **Space**: O(V) (or O(depth) on trees).\n- **Uses**: Cycle detection, topological sorting, connected components, maze/puzzle solving.",
+      "when": "Use DFS when checking connectivity, detecting cycles, topological sorting, or exploring complete paths.",
+      "yes_no": "Yes — DFS uses a Stack (either explicit LIFO stack or the recursive call stack).",
+      "follow_ups": ["Compare BFS and DFS", "Explain stack", "Explain recursion"]
+    },
+    {
+      "id": "algo_bfs_vs_dfs",
+      "title": "BFS vs DFS",
+      "category": "algorithms",
+      "aliases": ["bfs vs dfs", "dfs vs bfs", "bfs versus dfs", "bfs and dfs"],
+      "keywords": ["bfs", "dfs", "compare", "difference", "versus", "vs"],
+      "comparison_pair": ["BFS", "DFS"],
+      "summary": "BFS uses a Queue to go level-by-level (shortest unweighted path); DFS uses a Stack/recursion to go deep first (cycles, topological sort, backtracking).",
+      "standard": "| Feature | BFS | DFS |\n|---|---|---|\n| Structure | Queue (FIFO) | Stack (LIFO) / Recursion |\n| Order | Level by level | Branch by branch (deep first) |\n| Shortest unweighted path? | Yes | No |\n| Time complexity | O(V + E) | O(V + E) |\n| Typical use | Shortest hops, level order | Cycles, topological sort, paths |",
+      "follow_ups": ["Explain BFS", "Explain DFS", "Explain Dijkstra's algorithm"]
+    },
+    {
+      "id": "algo_dijkstra",
+      "title": "Dijkstra's Algorithm",
+      "category": "algorithms",
+      "aliases": ["dijkstra", "dijkstra algorithm", "dijkstra's algorithm", "shortest path"],
+      "keywords": ["dijkstra", "shortest", "path", "weighted", "graph", "priority", "queue"],
+      "summary": "Dijkstra's algorithm finds the shortest path from a source node to all other nodes in a graph with **non-negative edge weights**.",
+      "simple": "Always pick the closest unvisited city found so far, and check if going through it creates a shorter route to its neighbors.",
+      "standard": "Using a **min-heap priority queue**, Dijkstra runs in **O((V + E) log V)**. Note: it **fails on negative edge weights** (use Bellman-Ford instead). Developed by **Edsger W. Dijkstra** in 1956.",
+      "steps": [
+        "Set `dist[source] = 0` and all other distances to infinity.",
+        "Push `(0, source)` onto a min-heap priority queue.",
+        "Pop the node `u` with smallest distance; skip stale entries.",
+        "Relax every edge `(u, v, w)`: if `dist[u] + w < dist[v]`, update `dist[v]` and push it.",
+        "Repeat until the priority queue is empty."
+      ],
+      "who": "Invented by Dutch computer scientist **Edsger W. Dijkstra** in 1956.",
+      "where": "Used in GPS routing, network packet routing (OSPF), robotics path planning, and logistics.",
+      "follow_ups": ["Explain heap", "Explain graph", "Explain BFS"]
+    },
+    {
+      "id": "algo_dp",
+      "title": "Dynamic Programming (DP)",
+      "category": "algorithms",
+      "aliases": ["dynamic programming", "dp", "memoization", "tabulation"],
+      "keywords": ["dynamic", "programming", "dp", "memoization", "tabulation", "overlapping", "subproblems", "optimal"],
+      "summary": "Dynamic Programming solves complex problems with **overlapping subproblems** and **optimal substructure** by storing subproblem results so each is computed only once.",
+      "simple": "Instead of solving the same mini-puzzle over and over again, write its answer down in a notebook and look it up next time!",
+      "standard": "Two approaches:\n- **Memoization (Top-Down)**: Recursive solution + cache dictionary.\n- **Tabulation (Bottom-Up)**: Iterative DP table filled from base cases up.\n\n**Levenshtein Edit Distance** (used inside IntelliChat!) is a classic 2D bottom-up DP algorithm.",
+      "examples": [
+        "Classic DP problems: Fibonacci, Levenshtein Edit Distance, 0/1 Knapsack, Coin Change, Longest Common Subsequence (LCS)."
+      ],
+      "when": "Use DP when a problem breaks into **overlapping** subproblems and an optimal overall answer is built from optimal subproblem answers.",
+      "where": "Used in spell checking (edit distance), diff tools (LCS), bioinformatics (sequence alignment), shortest paths, and resource optimization.",
+      "follow_ups": ["Explain Levenshtein distance", "Compare greedy and dynamic programming"]
+    },
+    {
+      "id": "algo_greedy",
+      "title": "Greedy Algorithms",
+      "category": "algorithms",
+      "aliases": ["greedy", "greedy algorithm", "greedy algorithms"],
+      "keywords": ["greedy", "locally", "optimal", "huffman", "kruskal", "prim"],
+      "summary": "A greedy algorithm builds a solution step-by-step by picking the best **locally optimal** choice at each moment without reconsidering.",
+      "simple": "Always grab the biggest immediate win right in front of you — fast and simple, though it only guarantees the overall best answer for special problems.",
+      "standard": "Works optimally when the problem satisfies the **greedy-choice property** and **optimal substructure** (e.g., Dijkstra's, Kruskal's MST, Prim's MST, Huffman coding, activity selection). Fails on problems like arbitrary coin systems or 0/1 Knapsack (use DP there).",
+      "follow_ups": ["Compare greedy and dynamic programming", "Explain Dijkstra's algorithm"]
+    },
+    {
+      "id": "algo_greedy_vs_dp",
+      "title": "Greedy vs Dynamic Programming",
+      "category": "algorithms",
+      "aliases": ["greedy vs dynamic programming", "dp vs greedy", "compare greedy and dynamic programming"],
+      "keywords": ["greedy", "dynamic", "programming", "dp", "compare", "difference"],
+      "comparison_pair": ["Greedy", "Dynamic Programming"],
+      "summary": "Greedy makes one fast local choice and never looks back; DP evaluates overlapping subproblems and caches results to guarantee global optimality.",
+      "standard": "| Feature | Greedy | Dynamic Programming |\n|---|---|---|\n| Decisions | Single local best choice | Considers all subproblem choices |\n| Guarantees global optimum? | Only for special problems | Yes (with optimal substructure) |\n| Speed/Memory | Usually faster & lighter | Higher table/cache cost |\n| Examples | Huffman, Kruskal, Dijkstra | Edit distance, Knapsack, LCS |",
+      "follow_ups": ["Explain dynamic programming", "Explain greedy algorithms"]
+    },
+    {
+      "id": "algo_divide_conquer",
+      "title": "Divide and Conquer",
+      "category": "algorithms",
+      "aliases": ["divide and conquer", "divide-and-conquer"],
+      "keywords": ["divide", "conquer", "combine", "merge", "quick", "binary"],
+      "summary": "Divide and Conquer splits a problem into **independent** smaller subproblems, solves them recursively, and combines their answers.",
+      "standard": "3 steps: **Divide** -> **Conquer** (solve recursively) -> **Combine**. Classic examples: Merge Sort, Quick Sort, Binary Search, Strassen's matrix multiplication. Unlike DP, subproblems usually do NOT overlap.",
+      "follow_ups": ["Explain merge sort", "Explain dynamic programming"]
+    },
+    {
+      "id": "algo_backtracking",
+      "title": "Backtracking",
+      "category": "algorithms",
+      "aliases": ["backtracking"],
+      "keywords": ["backtracking", "constraint", "prune", "sudoku", "queens"],
+      "summary": "Backtracking incrementally builds candidate solutions and abandons ('prunes') a branch as soon as it violates a constraint.",
+      "simple": "Try a move; if it breaks the rules, undo it and try the next move instead.",
+      "standard": "Built on DFS traversal of a decision tree. Classic examples: N-Queens, Sudoku solver, subset/permutation generation, and crossword filling.",
+      "follow_ups": ["Explain DFS", "Explain recursion"]
+    },
+    {
+      "id": "algo_recursion_vs_iteration",
+      "title": "Recursion vs Iteration",
+      "category": "algorithms",
+      "aliases": ["recursion vs iteration", "iteration vs recursion", "contrast recursion and iteration"],
+      "keywords": ["recursion", "iteration", "compare", "difference", "loop"],
+      "comparison_pair": ["Recursion", "Iteration"],
+      "summary": "Recursion solves a problem via self-calls (clean for trees/divide-and-conquer, uses call stack space); iteration repeats via loops (typically lower overhead and O(1) extra space).",
+      "standard": "| Feature | Recursion | Iteration |\n|---|---|---|\n| Mechanism | Function calls itself | `for` / `while` loop |\n| Termination | Base case | Loop condition |\n| Extra memory | O(depth) call stack | Usually O(1) |\n| Risk | Stack overflow | Infinite loop |\n| Sweet spot | Trees, DFS, divide-and-conquer | Linear scans, simple loops |",
+      "follow_ups": ["Explain recursion", "Explain loops"]
+    },
+    {
+      "id": "algo_levenshtein",
+      "title": "Levenshtein Edit Distance",
+      "category": "algorithms",
+      "aliases": ["levenshtein", "levenshtein distance", "edit distance", "damerau levenshtein"],
+      "keywords": ["levenshtein", "damerau", "edit", "distance", "insertion", "deletion", "substitution", "dp"],
+      "summary": "Levenshtein Edit Distance is the minimum number of single-character insertions, deletions, or substitutions needed to turn one string into another.",
+      "simple": "It counts the fewest tiny typing edits to change one word into another — like changing `helo` -> `hello` in just **1** insertion!",
+      "standard": "Solved via dynamic programming in **O(m · n)** time and **O(min(m, n))** space (with 2 rolling rows). For prefix `i, j`:\n- If chars match: `dp[i][j] = dp[i-1][j-1]`\n- Else: `1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])`\n\n**Damerau-Levenshtein** (also implemented in IntelliChat!) adds adjacent character swaps (`pyhton` -> `python` = distance 1).",
+      "examples": [
+        "`\"helo\"` -> `\"hello\"`: 1 insertion (distance = 1, similarity = 0.80).",
+        "`\"kitten\"` -> `\"sitting\"`: substitute `k`->`s`, `e`->`i`, insert `g` (distance = 3)."
+      ],
+      "steps": [
+        "Create row `prev = [0, 1, ..., n]` representing inserting all target chars.",
+        "For each character `i` in `source`, set `curr[0] = i` (deleting all prefix chars).",
+        "Compute `curr[j] = min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost)`.",
+        "Swap `prev` and `curr`; final answer is `prev[n]`."
+      ],
+      "yes_no": "Yes — Levenshtein Distance is a classic dynamic programming algorithm.",
+      "follow_ups": ["Explain BK-Tree", "Explain Jaccard similarity", "How do you work?"]
+    },
+    {
+      "id": "algo_jaccard",
+      "title": "Jaccard Similarity",
+      "category": "algorithms",
+      "aliases": ["jaccard", "jaccard similarity", "jaccard index"],
+      "keywords": ["jaccard", "similarity", "intersection", "union", "set", "overlap"],
+      "summary": "Jaccard similarity measures overlap between two sets as the ratio of their intersection size to their union size: `|A ∩ B| / |A ∪ B|`.",
+      "simple": "Count how many unique words two sentences share, and divide by the total unique words across both sentences.",
+      "standard": "Output lies in `[0, 1]` where `0` means disjoint sets and `1` means identical sets. Runs in **O(|A| + |B|)** average time using hash sets. IntelliChat also uses an **IDF-weighted Jaccard + Cosine** variant so rare intent words carry more weight than common ones.",
+      "examples": [
+        "`A = {'explain', 'python', 'loops'}`, `B = {'explain', 'loops'}` -> `|A ∩ B| = 2`, `|A ∪ B| = 3` -> Jaccard = **0.667**."
+      ],
+      "follow_ups": ["Explain Levenshtein distance", "Explain Python sets", "How do you work?"]
+    },
+    {
+      "id": "cs_os",
+      "title": "Operating Systems (OS)",
+      "category": "cs_fundamentals",
+      "aliases": ["operating system", "operating systems", "os"],
+      "keywords": ["operating", "system", "os", "process", "thread", "scheduling", "memory", "kernel"],
+      "summary": "An Operating System manages hardware resources (CPU, RAM, storage, I/O) and provides a stable environment for applications to run.",
+      "simple": "The OS (like Windows, Linux, or macOS) is the manager of your computer — sharing CPU time, protecting memory, and handling files so apps don't clash.",
+      "standard": "Core responsibilities: process & thread scheduling, virtual memory management, file systems, device drivers, security/permissions, and networking stacks.",
+      "follow_ups": ["Explain CPU, RAM, and storage", "Explain computer networks"]
+    },
+    {
+      "id": "cs_hardware",
+      "title": "CPU, RAM, and Storage",
+      "category": "cs_fundamentals",
+      "aliases": ["cpu", "ram", "storage", "ssd", "hdd", "memory hierarchy"],
+      "keywords": ["cpu", "ram", "rom", "ssd", "hdd", "storage", "memory", "cache", "processor"],
+      "summary": "The **CPU** executes instructions, **RAM** holds fast volatile working memory for running programs, and **Storage (SSD/HDD)** keeps files permanently.",
+      "simple": "Think of a desk: **CPU** is your brain doing work, **RAM** is the desktop holding papers you're currently using, and **Storage** is the filing cabinet where everything stays when you turn off the lights.",
+      "standard": "Memory hierarchy (fastest/smallest -> slowest/largest): CPU Registers -> L1/L2/L3 Cache -> RAM (volatile) -> SSD/NVMe -> HDD (non-volatile).",
+      "follow_ups": ["Explain operating systems", "Explain binary number system"]
+    },
+    {
+      "id": "cs_networks",
+      "title": "Computer Networks & the Internet",
+      "category": "cs_fundamentals",
+      "aliases": ["computer networks", "networking", "internet", "ip", "dns"],
+      "keywords": ["network", "networks", "internet", "packet", "ip", "dns", "router", "protocol"],
+      "summary": "Computer networks connect devices to exchange data split into small **packets** routed via layered protocols like IP, TCP/UDP, DNS, and HTTP.",
+      "simple": "Sending a message online chops it into labeled postcards (packets), uses DNS like a phonebook to find the destination address, and reassembles them at the other side.",
+      "standard": "When you open a site: **DNS** translates the domain to an **IP** address, **TCP** establishes a reliable connection (plus **TLS** for HTTPS), and **HTTP** requests/receives the page.",
+      "follow_ups": ["Compare TCP and UDP", "Compare HTTP and HTTPS"]
+    },
+    {
+      "id": "cs_http_vs_https",
+      "title": "HTTP vs HTTPS",
+      "category": "cs_fundamentals",
+      "aliases": ["http", "https", "http vs https", "http and https"],
+      "keywords": ["http", "https", "tls", "ssl", "encrypt", "encryption", "web", "port"],
+      "comparison_pair": ["HTTP", "HTTPS"],
+      "summary": "HTTP sends web requests and responses in plain text (port 80); HTTPS wraps HTTP inside **TLS encryption** (port 443) for privacy, integrity, and server authentication.",
+      "standard": "| Feature | HTTP | HTTPS |\n|---|---|---|\n| Encryption | None (plain text) | TLS encrypted |\n| Default port | 80 | 443 |\n| Integrity & Identity | Vulnerable to tampering/MITM | Certificates authenticate the server |",
+      "follow_ups": ["Compare TCP and UDP", "Explain cybersecurity"]
+    },
+    {
+      "id": "cs_tcp_vs_udp",
+      "title": "TCP vs UDP",
+      "category": "cs_fundamentals",
+      "aliases": ["tcp vs udp", "tcp and udp", "tcp", "udp"],
+      "keywords": ["tcp", "udp", "reliable", "packet", "handshake", "streaming", "compare"],
+      "comparison_pair": ["TCP", "UDP"],
+      "summary": "TCP provides reliable, ordered, connection-oriented delivery; UDP sends lightweight packets without guarantees for minimal latency.",
+      "standard": "| Feature | TCP | UDP |\n|---|---|---|\n| Connection | 3-way handshake | Connectionless |\n| Reliability | Retransmits lost packets, ordered | Best-effort (may drop/reorder) |\n| Overhead | Higher | Lower |\n| Examples | Web (HTTP), email, file transfer | Live video, voice calls, gaming, DNS |",
+      "follow_ups": ["Compare HTTP and HTTPS", "Explain computer networks"]
+    },
+    {
+      "id": "cs_databases",
+      "title": "Databases (Conceptual)",
+      "category": "cs_fundamentals",
+      "aliases": ["database", "databases", "sql", "nosql"],
+      "keywords": ["database", "databases", "sql", "nosql", "relational", "table", "acid"],
+      "summary": "A database is an organized system for persistently storing, querying, and updating structured or semi-structured data (SQL relational vs NoSQL).",
+      "standard": "Relational (SQL) databases store rows in tables with schemas and ACID transactions; NoSQL databases store documents, key-value pairs, graphs, or wide columns. **Note**: Per project requirements, IntelliChat does **not** use any database — only static read-only JSON files and in-memory session state.",
+      "follow_ups": ["Explain IntelliChat", "Explain hash table"]
+    },
+    {
+      "id": "cs_cybersecurity",
+      "title": "Cybersecurity Basics",
+      "category": "cs_fundamentals",
+      "aliases": ["cybersecurity", "security", "encryption", "hashing"],
+      "keywords": ["cybersecurity", "security", "cia", "confidentiality", "integrity", "availability", "encryption", "password"],
+      "summary": "Cybersecurity protects systems and data based on the **CIA Triad**: Confidentiality, Integrity, and Availability.",
+      "standard": "Good foundational habits: strong unique passwords stored as salted slow hashes (never plaintext), HTTPS/TLS in transit, least-privilege access, input validation (to prevent injection/XSS), and keeping software patched.",
+      "follow_ups": ["Compare HTTP and HTTPS", "Explain hash table"]
+    },
+    {
+      "id": "cs_binary",
+      "title": "Binary Number System",
+      "category": "cs_fundamentals",
+      "aliases": ["binary", "binary number system", "bits", "bytes"],
+      "keywords": ["binary", "bit", "bits", "byte", "bytes", "base", "2", "zero", "one"],
+      "summary": "Binary is a base-2 number system using only `0` and `1` — matching the two voltage states (off/on) used inside digital electronics.",
+      "simple": "Instead of powers of 10 (ones, tens, hundreds), binary uses powers of 2 (1, 2, 4, 8, 16...). For example, `1010` = `8 + 2 = 10`!",
+      "examples": [
+        "`0` = 0, `1` = 1, `10` = 2, `101` = 5, `1010` = 10, `1111` = 15. Eight bits make **1 byte** (256 values: 0–255)."
+      ],
+      "follow_ups": ["Explain Boolean logic", "Explain CPU, RAM, and storage"]
+    },
+    {
+      "id": "cs_turing",
+      "title": "Turing Machine",
+      "category": "cs_fundamentals",
+      "aliases": ["turing machine", "alan turing"],
+      "keywords": ["turing", "machine", "tape", "computability", "alan"],
+      "summary": "A Turing machine is a theoretical mathematical model of computation introduced by **Alan Turing** in 1936 using an infinite tape, read/write head, and finite transition rules.",
+      "standard": "Simple as it looks, a Turing machine can simulate any algorithm any modern computer can compute (the Church–Turing thesis), establishing fundamental limits like the **Halting Problem**.",
+      "who": "Introduced by **Alan Turing** in 1936.",
+      "when": "1936.",
+      "follow_ups": ["Explain algorithms", "Explain Boolean logic"]
+    },
+    {
+      "id": "cs_boolean",
+      "title": "Boolean Logic",
+      "category": "cs_fundamentals",
+      "aliases": ["boolean", "boolean logic", "george boole", "truth table"],
+      "keywords": ["boolean", "logic", "and", "or", "not", "xor", "truth", "table", "boole"],
+      "summary": "Boolean logic operates on two truth values — `True` (1) and `False` (0) — using operators `AND`, `OR`, `NOT`, and `XOR`.",
+      "standard": "- `A AND B`: True only when both are True\n- `A OR B`: True when at least one is True\n- `NOT A`: flips True <-> False\n- `A XOR B`: True when **exactly one** is True\nFormalized by **George Boole** in 1854.",
+      "who": "Formalized by mathematician **George Boole**.",
+      "follow_ups": ["Explain conditionals", "Explain binary number system"]
+    },
+    {
+      "id": "cs_ai_vs_rule_nlp",
+      "title": "AI / Machine Learning vs Rule-Based NLP",
+      "category": "cs_fundamentals",
+      "aliases": ["machine learning", "ai", "artificial intelligence", "rule based nlp", "nlp"],
+      "keywords": ["ai", "ml", "machine", "learning", "generative", "nlp", "rule", "based"],
+      "comparison_pair": ["Machine Learning / GenAI", "Rule-Based Algorithmic NLP"],
+      "summary": "Machine Learning learns statistical patterns from huge datasets (and generative AI predicts tokens via large neural networks); rule-based algorithmic NLP uses explicit human-curated rules, dictionaries, and mathematical similarity algorithms.",
+      "standard": "| Aspect | Rule-Based NLP (IntelliChat) | ML / Generative AI |\n|---|---|---|\n| Knowledge | Curated local JSON + algorithms | Learned model weights from massive data |\n| Transparency | 100% explainable exact scores | Often black-box |\n| Offline / Hardware | Runs instantly on any CPU | Large models need heavy RAM/GPU or APIs |\n| Flexibility | Strong inside curated domain | Broad open-domain generation |\n| Hallucination risk | None (only returns KB/templates) | Can fabricate facts |",
+      "yes_no": "No — HTML is a markup language for structuring web pages, not a general-purpose programming language.",
+      "follow_ups": ["Explain IntelliChat", "How do you work?"]
+    },
+    {
+      "id": "math_quadratic",
+      "title": "Quadratic Formula",
+      "category": "mathematics",
+      "aliases": ["quadratic formula", "quadratic equation"],
+      "keywords": ["quadratic", "formula", "equation", "discriminant", "roots"],
+      "summary": "For `ax² + bx + c = 0` (`a ≠ 0`), the roots are `x = (-b ± √(b² - 4ac)) / (2a)`.",
+      "standard": "The **discriminant** `D = b² - 4ac` tells you the nature of the roots:\n- `D > 0`: two distinct real roots\n- `D = 0`: one repeated real root\n- `D < 0`: two complex conjugate roots",
+      "steps": [
+        "Rewrite the equation in standard form `ax² + bx + c = 0`.",
+        "Identify coefficients `a`, `b`, and `c`.",
+        "Compute discriminant `D = b² - 4ac`.",
+        "Substitute into `x = (-b ± √D) / (2a)`."
+      ],
+      "examples": [
+        "For `x² - 5x + 6 = 0` (`a=1, b=-5, c=6`): `D = 25 - 24 = 1`, so `x = (5 ± 1)/2` -> `x = 3` or `x = 2`."
+      ],
+      "follow_ups": ["Explain linear equations", "Solve 2x + 3 = 7"]
+    },
+    {
+      "id": "math_pythagoras",
+      "title": "Pythagorean Theorem",
+      "category": "mathematics",
+      "aliases": ["pythagoras", "pythagorean theorem", "pythagoras theorem"],
+      "keywords": ["pythagoras", "pythagorean", "theorem", "right", "triangle", "hypotenuse"],
+      "summary": "In any right-angled triangle with legs `a`, `b` and hypotenuse `c`: **`a² + b² = c²`**.",
+      "examples": [
+        "A `3-4-5` right triangle satisfies `3² + 4² = 9 + 16 = 25 = 5²`."
+      ],
+      "follow_ups": ["Explain quadratic formula", "Give an example"]
+    },
+    {
+      "id": "math_primes",
+      "title": "Prime Numbers",
+      "category": "mathematics",
+      "aliases": ["prime number", "prime numbers", "primes"],
+      "keywords": ["prime", "primes", "number", "numbers", "divisible", "sieve"],
+      "summary": "A prime number is an integer greater than **1** whose only positive divisors are `1` and itself (e.g., 2, 3, 5, 7, 11, 13).",
+      "standard": "Key facts: **0 and 1 are NOT prime**. **2** is the only even prime number. Check primality up to `√n` in O(√n), or find all primes up to `n` using the **Sieve of Eratosthenes** in O(n log log n).",
+      "examples": [
+        "First ten primes: `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`."
+      ],
+      "yes_no": "No — **zero is not a prime number** (primes must be integers greater than 1 with exactly two distinct positive divisors).",
+      "follow_ups": ["Explain GCD and LCM", "Explain modular arithmetic"]
+    },
+    {
+      "id": "math_fibonacci",
+      "title": "Fibonacci Sequence",
+      "category": "mathematics",
+      "aliases": ["fibonacci", "fibonacci sequence"],
+      "keywords": ["fibonacci", "sequence", "series", "golden", "ratio"],
+      "summary": "The Fibonacci sequence starts `0, 1` and each subsequent term equals the sum of the two before it: `F(n) = F(n-1) + F(n-2)`.",
+      "examples": [
+        "`0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...`"
+      ],
+      "who": "Popularized in Europe by **Leonardo of Pisa (Fibonacci)** in his 1202 book *Liber Abaci* (and described earlier in Indian prosody by Pingala and Virahanka).",
+      "follow_ups": ["Explain dynamic programming", "Explain recursion"]
+    },
+    {
+      "id": "math_probability",
+      "title": "Probability Basics",
+      "category": "mathematics",
+      "aliases": ["probability", "probability basics"],
+      "keywords": ["probability", "chance", "event", "sample", "space", "outcome"],
+      "summary": "Probability quantifies how likely an event is on a scale from `0` (impossible) to `1` (certain): `P(E) = favorable outcomes / total equally likely outcomes`.",
+      "examples": [
+        "Rolling a `4` on a fair 6-sided die has probability `1/6 ≈ 0.1667`.",
+        "Flipping two fair coins and getting at least one Head has probability `3/4 = 0.75`."
+      ],
+      "follow_ups": ["Give an example", "Explain modular arithmetic"]
+    },
+    {
+      "id": "math_matrices",
+      "title": "Matrices",
+      "category": "mathematics",
+      "aliases": ["matrix", "matrices", "linear algebra"],
+      "keywords": ["matrix", "matrices", "row", "column", "determinant", "multiply"],
+      "summary": "A matrix is a rectangular 2D grid of numbers arranged in rows and columns, fundamental to graphics, physics, graph adjacency matrices, and linear algebra.",
+      "standard": "An `m × n` matrix can be added only to another `m × n` matrix, and multiplied with an `n × p` matrix to produce an `m × p` matrix.",
+      "follow_ups": ["Explain graph", "Explain Big-O complexity"]
+    },
+    {
+      "id": "math_calculus",
+      "title": "Derivatives & Integrals (Calculus)",
+      "category": "mathematics",
+      "aliases": ["derivative", "derivatives", "integral", "integrals", "calculus"],
+      "keywords": ["calculus", "derivative", "derivatives", "integral", "integrals", "slope", "area"],
+      "summary": "A **derivative** measures instantaneous rate of change (slope of a curve); an **integral** accumulates quantities (signed area under a curve).",
+      "simple": "On a road trip: your speedometer shows the **derivative** of distance (speed right now), and summing up your speed over time gives the **integral** (total distance traveled).",
+      "standard": "By the Fundamental Theorem of Calculus, differentiation and integration are inverse operations (e.g., `d/dx (x²) = 2x`, and `∫ 2x dx = x² + C`).",
+      "follow_ups": ["Explain quadratic formula", "Explain logarithms"]
+    },
+    {
+      "id": "math_linear_eq",
+      "title": "Linear Equations",
+      "category": "mathematics",
+      "aliases": ["linear equation", "linear equations"],
+      "keywords": ["linear", "equation", "solve", "slope", "intercept"],
+      "summary": "A linear equation in one variable has the form `ax + b = c`, solved by isolating `x`: `x = (c - b) / a` (for `a ≠ 0`).",
+      "steps": [
+        "Subtract/add the constant term on both sides (`ax = c - b`).",
+        "Divide both sides by the coefficient `a` (`x = (c - b) / a`).",
+        "Substitute `x` back into the original equation to verify."
+      ],
+      "examples": [
+        "Try typing `solve 2x + 3 = 7` directly — IntelliChat computes `x = 2` step-by-step!"
+      ],
+      "follow_ups": ["Explain quadratic formula", "Solve 2x + 3 = 7"]
+    },
+    {
+      "id": "math_logarithms",
+      "title": "Logarithms",
+      "category": "mathematics",
+      "aliases": ["logarithm", "logarithms", "log"],
+      "keywords": ["logarithm", "logarithms", "log", "exponent", "base"],
+      "summary": "A logarithm answers: *\"What exponent must base `b` be raised to in order to get `x`?\"* — `log_b(x) = y  ⇔  b^y = x`.",
+      "examples": [
+        "`log₂(8) = 3` because `2³ = 8`.",
+        "`log₂(1,048,576) = 20`, which is why O(log n) Binary Search finds any item in a million-element sorted list in ~20 steps!"
+      ],
+      "follow_ups": ["Explain binary search", "Explain Big-O complexity"]
+    },
+    {
+      "id": "math_modular",
+      "title": "Modular Arithmetic",
+      "category": "mathematics",
+      "aliases": ["modular arithmetic", "modulo", "remainder"],
+      "keywords": ["modular", "modulo", "mod", "remainder", "clock"],
+      "summary": "Modular arithmetic wraps numbers around a fixed modulus `m` using the remainder after division (`a mod m`).",
+      "simple": "Like a 12-hour clock: 3 hours past 10 o'clock is `(10 + 3) mod 12 = 1` o'clock!",
+      "where": "Used in hash tables (`hash(k) % capacity`), circular queues, cryptography (RSA), and leap-year/calendar calculations.",
+      "follow_ups": ["Explain hash table", "Explain prime numbers"]
+    },
+    {
+      "id": "math_gcd_lcm",
+      "title": "GCD & LCM",
+      "category": "mathematics",
+      "aliases": ["gcd", "lcm", "gcd and lcm", "euclidean algorithm"],
+      "keywords": ["gcd", "lcm", "greatest", "common", "divisor", "least", "multiple", "euclid"],
+      "summary": "**GCD** is the largest integer dividing both numbers evenly (found fast by Euclid's algorithm); **LCM** is the smallest positive multiple of both: `LCM(a, b) = |a · b| / GCD(a, b)`.",
+      "examples": [
+        "For `12` and `18`: `GCD(12, 18) = 6`, `LCM(12, 18) = (12 × 18) / 6 = 36`."
+      ],
+      "follow_ups": ["Explain prime numbers", "Explain modular arithmetic"]
+    },
+    {
+      "id": "sci_newton",
+      "title": "Newton's Laws of Motion",
+      "category": "basic_science",
+      "aliases": ["newtons laws", "newton's laws", "laws of motion", "newton laws"],
+      "keywords": ["newton", "newtons", "laws", "motion", "inertia", "force", "acceleration", "reaction"],
+      "summary": "Sir Isaac Newton's three laws describe how forces affect the motion of objects: Inertia, `F = ma`, and Action–Reaction.",
+      "standard": "1. **First Law (Inertia)**: An object stays at rest or in uniform motion unless acted on by a net external force.\n2. **Second Law (`F = ma`)**: Net force equals mass times acceleration.\n3. **Third Law (Action–Reaction)**: Every force has an equal and opposite reaction force.",
+      "examples": [
+        "1st: Passengers jerk forward when a bus brakes suddenly.\n2nd: Pushing an empty cart accelerates faster than pushing a loaded cart with the same force.\n3rd: Rocket exhaust pushes down, propelling the rocket upward."
+      ],
+      "who": "Formulated by **Sir Isaac Newton** in *Principia Mathematica* (1687).",
+      "follow_ups": ["Explain gravity", "Give an example"]
+    },
+    {
+      "id": "sci_photosynthesis",
+      "title": "Photosynthesis",
+      "category": "basic_science",
+      "aliases": ["photosynthesis"],
+      "keywords": ["photosynthesis", "plants", "sunlight", "chlorophyll", "glucose", "oxygen", "co2"],
+      "summary": "Photosynthesis is the process by which green plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen.",
+      "simple": "Plants cook their own food using **sunlight + water + CO₂** inside green leaves (chlorophyll), releasing fresh **oxygen** for us to breathe!",
+      "standard": "Overall balanced equation:\n`6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ (glucose) + 6 O₂`\nIt happens in **chloroplasts** in two stages: light-dependent reactions and the Calvin cycle.",
+      "why": "Plants need sunlight to power the chemical reactions that build glucose (stored chemical energy) for growth and survival.",
+      "how": "Chlorophyll absorbs light energy to split water (releasing O₂) and power the conversion of CO₂ into glucose.",
+      "follow_ups": ["Explain water cycle", "Explain DNA"]
+    },
+    {
+      "id": "sci_dna",
+      "title": "DNA & Genetics",
+      "category": "basic_science",
+      "aliases": ["dna", "genetics", "rna"],
+      "keywords": ["dna", "rna", "genetics", "gene", "helix", "base", "pairs"],
+      "summary": "DNA (deoxyribonucleic acid) is the double-helix molecule carrying the genetic instructions used by living organisms for growth, function, and reproduction.",
+      "standard": "DNA stores code in four chemical bases: Adenine (`A`), Thymine (`T`), Cytosine (`C`), and Guanine (`G`), paired as `A–T` and `C–G`.",
+      "who": "DNA's double-helix structure was identified in 1953 by **James Watson and Francis Crick**, building critically on X-ray diffraction data from **Rosalind Franklin** (and Maurice Wilkins).",
+      "follow_ups": ["Explain photosynthesis", "Explain atoms and molecules"]
+    },
+    {
+      "id": "sci_states_matter",
+      "title": "States of Matter",
+      "category": "basic_science",
+      "aliases": ["states of matter", "solid liquid gas", "plasma"],
+      "keywords": ["states", "matter", "solid", "liquid", "gas", "plasma"],
+      "summary": "Matter commonly exists as **solid** (fixed shape/volume), **liquid** (fixed volume, flows to fit), **gas** (expands to fill container), and **plasma** (ionized high-energy gas).",
+      "follow_ups": ["Explain water cycle", "Explain atoms and molecules"]
+    },
+    {
+      "id": "sci_ohm",
+      "title": "Ohm's Law",
+      "category": "basic_science",
+      "aliases": ["ohm law", "ohm's law", "ohms law"],
+      "keywords": ["ohm", "ohms", "law", "voltage", "current", "resistance"],
+      "summary": "Ohm's Law states that voltage (`V`) across an ohmic conductor equals current (`I`) times resistance (`R`): **`V = I × R`**.",
+      "examples": [
+        "A `10 Ω` resistor carrying `0.5 A` has voltage `V = 0.5 × 10 = 5 V`."
+      ],
+      "follow_ups": ["Explain Newton's laws"]
+    },
+    {
+      "id": "sci_water_cycle",
+      "title": "Water Cycle",
+      "category": "basic_science",
+      "aliases": ["water cycle", "evaporation", "condensation", "precipitation"],
+      "keywords": ["water", "cycle", "evaporation", "condensation", "precipitation", "collection"],
+      "summary": "The water cycle continuously circulates Earth's water through **evaporation**, **condensation** (clouds), **precipitation** (rain/snow), and **collection/runoff**.",
+      "follow_ups": ["Explain photosynthesis", "Explain states of matter"]
+    },
+    {
+      "id": "sci_atoms",
+      "title": "Atoms & Molecules",
+      "category": "basic_science",
+      "aliases": ["atom", "atoms", "molecule", "molecules"],
+      "keywords": ["atom", "atoms", "molecule", "molecules", "proton", "neutron", "electron"],
+      "summary": "An **atom** is the smallest unit of a chemical element (protons + neutrons in the nucleus, surrounded by electrons); a **molecule** forms when two or more atoms bond together (like `H₂O`).",
+      "follow_ups": ["Explain states of matter", "Explain DNA"]
+    },
+    {
+      "id": "sci_gravity",
+      "title": "Gravity",
+      "category": "basic_science",
+      "aliases": ["gravity", "gravitation"],
+      "keywords": ["gravity", "gravitation", "mass", "newton", "einstein", "orbit"],
+      "summary": "Gravity is the attractive interaction between objects with mass (or energy). Newton described it as `F = G m₁ m₂ / r²`; Einstein explained it geometrically as curved spacetime.",
+      "who": "Universal gravitation was formulated by **Sir Isaac Newton** (1687) and generalized by **Albert Einstein** in General Relativity (1915).",
+      "follow_ups": ["Explain Newton's laws", "Explain speed of light"]
+    },
+    {
+      "id": "sci_light",
+      "title": "Speed of Light",
+      "category": "basic_science",
+      "aliases": ["speed of light", "light speed"],
+      "keywords": ["speed", "light", "vacuum", "c"],
+      "summary": "The speed of light in a vacuum is exact constant **`c = 299,792,458 m/s`** (roughly 300,000 km/s).",
+      "follow_ups": ["Explain gravity"]
+    },
+    {
+      "id": "edu_study",
+      "title": "Effective Study Techniques",
+      "category": "education",
+      "aliases": ["study better", "study techniques", "pomodoro", "active recall", "spaced repetition"],
+      "keywords": ["study", "studying", "pomodoro", "recall", "spaced", "repetition", "learn", "tips"],
+      "summary": "Research-backed study methods beat passive rereading: **Active Recall**, **Spaced Repetition**, **Feynman Technique**, and focused **Pomodoro** blocks.",
+      "standard": "1. **Active Recall**: Close the book and quiz yourself from memory.\n2. **Spaced Repetition**: Review concepts at increasing intervals (day 1, 3, 7, 14).\n3. **Feynman Technique**: Explain the idea simply as if teaching a beginner — gaps show immediately.\n4. **Pomodoro**: 25 minutes focused work + 5-minute break.",
+      "steps": [
+        "Pick one small topic or chapter goal.",
+        "Study actively for 25 minutes with distractions off.",
+        "Close your notes and write down what you remember from scratch.",
+        "Check gaps, then schedule a quick review a few days later."
+      ],
+      "follow_ups": ["How to prepare for exams?", "How to learn programming?"]
+    },
+    {
+      "id": "edu_exams",
+      "title": "Exam Preparation",
+      "category": "education",
+      "aliases": ["exam preparation", "prepare for exams", "exam tips"],
+      "keywords": ["exam", "exams", "test", "prepare", "revision", "viva"],
+      "summary": "Prepare for exams by practicing past papers under timed conditions, tracing algorithms by hand, prioritizing weak topics, and sleeping well before test day.",
+      "steps": [
+        "List syllabus topics and mark strong vs weak areas.",
+        "Trace key algorithms (e.g., edit distance, sorting, BFS/DFS) on paper.",
+        "Practice explaining concepts concisely out loud (great for viva exams!).",
+        "Review summary sheets and sleep well instead of all-night cramming."
+      ],
+      "follow_ups": ["Explain study techniques", "Explain algorithms"]
+    },
+    {
+      "id": "edu_learn_prog",
+      "title": "How to Learn Programming",
+      "category": "education",
+      "aliases": ["learn programming", "how to learn coding", "which language first"],
+      "keywords": ["learn", "programming", "coding", "start", "beginner", "first", "language"],
+      "summary": "Start with one readable language (like **Python**), build tiny real programs daily, trace errors calmly, and learn data structures & algorithms gradually.",
+      "standard": "Recommended beginner path:\n1. Pick **Python** for clear syntax (or **C** if your course focuses on low-level memory).\n2. Master variables, conditionals, loops, functions, and collections.\n3. Build small console/web projects instead of only watching tutorials.\n4. Practice debugging and reading error messages.\n5. Layer in DSA (Big-O, arrays, hash maps, stacks, queues, trees, graphs).",
+      "follow_ups": ["Explain Python", "Compare Python and Java", "Explain data structures"]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "total_single": 246,
+  "correct_single": 243,
+  "accuracy": 0.9878,
+  "macro_precision": 0.9894,
+  "macro_recall": 0.9899,
+  "macro_f1": 0.9893,
+  "weighted_f1": 0.9878,
+  "unknown_handling_rate": 1.0,
+  "multi_accuracy": 1.0,
+  "per_intent": {
+    "agreement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "algorithm_explanation": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 4.0
+    },
+    "apology": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "ask_capabilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "ask_encouragement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "ask_help": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "ask_how_it_works": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "ask_identity": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "ask_motivation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "ask_understanding": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "code_debugging": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "code_explanation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "comparison_request": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6.0
+    },
+    "complaint": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "compliment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "confirmation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "control_change_topic": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_continue": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_correct_previous": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_explain_more": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_give_example": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_longer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_new_conversation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_repeat": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_shorter": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "control_simplify": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "definition_request": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "support": 4.0
+    },
+    "disagreement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "emotion_boredom": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "emotion_confusion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "emotion_excitement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "emotion_frustration": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "emotion_happiness": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "emotion_sadness": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "examples_request": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "explanation_request": {
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333,
+      "support": 6.0
+    },
+    "farewell": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6.0
+    },
+    "gratitude": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10.0
+    },
+    "math_expression": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "programming_c": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "programming_examples": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "programming_java": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "programming_python": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3.0
+    },
+    "question_how": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "question_what": {
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091,
+      "support": 6.0
+    },
+    "question_when": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "question_where": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "question_which": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "question_who": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "question_why": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "question_yes_no": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "rejection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "small_talk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5.0
+    },
+    "step_by_step_request": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "summarization_request": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "tell_joke": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4.0
+    },
+    "unknown": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15.0
+    }
+  },
+  "misclassified": [
+    {
+      "text": "what is ohm law",
+      "expected": "question_what",
+      "predicted": "definition_request",
+      "confidence": 0.4298,
+      "tier": "MEDIUM"
+    },
+    {
+      "text": "can u explain jaccard similarity",
+      "expected": "explanation_request",
+      "predicted": "algorithm_explanation",
+      "confidence": 0.7253,
+      "tier": "HIGH"
+    },
+    {
+      "text": "explain levenshtein distance",
+      "expected": "algorithm_explanation",
+      "predicted": "explanation_request",
+      "confidence": 0.9455,
+      "tier": "HIGH"
+    }
+  ]
+}
